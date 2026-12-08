@@ -93,7 +93,13 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-</head>
+<style id="mbs-fix">
+html,body{overflow-x:hidden!important;max-width:100%}
+img{max-width:100%}
+img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 10px rgba(167,139,250,.95)) drop-shadow(0 0 26px rgba(124,58,237,.55))}
+</style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
+if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
+else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script></head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
   <!-- Sticky Glass Header -->
   <header class="sticky top-0 z-30 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm flex items-center justify-between">
@@ -157,7 +163,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex gap-sm overflow-x-auto pb-xs -mx-md px-md">
         <article tabindex="0" class="w-60 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div class="relative aspect-video bg-surface-container-low">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQGows4v3PNSWCCjkNV6A-lBlXMcT1LsoRN_7Q_n-GkSVMjCHHtZdMRU43Fel40rwMjJE3u3YMKSfmCFyEsaYx18R9gaDlCF6HYnPPQH5qhGtKw0x1dsuHFMrvhWWh7VLm0XsdLxS0khm7qKpgY8JOJyT5mlElNCC9fqpG9H7TBey9ul5T8SMrP7siI5iOSuPHyGf6Ew5wLDrYMF6jrj4pGMLf-ydRdkdsy5KcKfjyPPgGJ0YQOW46OLTZ9A" alt="Cinematic Lighting Prompt" class="w-full h-full object-cover">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Cinematic Lighting Prompt" class="w-full h-full object-cover">
             <span class="absolute top-xs right-xs w-7 h-7 rounded-full bg-surface-container-low/90 border border-outline-variant flex items-center justify-center text-primary-bright">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
             </span>
@@ -170,7 +176,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <article tabindex="0" class="w-60 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div class="relative aspect-video bg-surface-container-low">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqzbkrJ65QJjeDXK85YxBBGhVi3GPfdbXfbQxC7WjwUb3Ppn-A_HpUICa_PS6FAWon9Xe2R2ky5Qi0IQr4FiFE03iSc2BCjMDDnLT2FUQqQr5XDMNkX0mYygW-bfY06jGD3YZYvO9aGn8JsTVPuJ_pKiHgyG5O1LSEBFibiAvh21r11YA64TvEsHPbEpypgnba2MuYBWxk-amwkyFfYY7PAg6I9h4QFnJ2H64U4PmB9e-2w1Npd6hi0qdUNA" alt="Muse Auto Cut" class="w-full h-full object-cover">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Muse Auto Cut" class="w-full h-full object-cover">
             <span class="absolute top-xs right-xs w-7 h-7 rounded-full bg-surface-container-low/90 border border-outline-variant flex items-center justify-center text-primary-bright">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
             </span>
@@ -183,7 +189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <article tabindex="0" class="w-60 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div class="relative aspect-video bg-surface-container-low">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTspvsx3_0FVSV0tGDqizs7LRKfo4VlEMUiM1ZZaInCe3sdH6FmNMSzZGzeeJ9yaVPHyIW6f1wCP5PJgRu96gqg3KFmCuoZ9jNxqDHqc-eEOR-c1MFO-NEBP-v-O0Q_hl8R_TyHnCptsP5qhIHRXxI90Bd7ywCoLF1OjZ3JjXOuQIXYgEce_csI2jsEelvGCS1w1v_XwpHoBbtaMI9FjZWUNQh2aG3IqVPvVGnA0p8_WDMJa84XeM30aufBgE" alt="Claude Script Hook" class="w-full h-full object-cover">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Claude Script Hook" class="w-full h-full object-cover">
             <span class="absolute top-xs right-xs w-7 h-7 rounded-full bg-surface-container-low/90 border border-outline-variant flex items-center justify-center text-primary-bright">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
             </span>
@@ -257,21 +263,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex gap-sm overflow-x-auto pb-xs -mx-md px-md">
         <a href="../skill_detail_mobile/code.html" class="w-56 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJpt5taVb13SwLBvF-gNqO2gZbsB1XpLddWkfhyUlLFCpwAfCLtDwikv1EGK2Wmy8SEgB_OX3ruQIv62wEWeky849ZGwN0CZypYIfnF2PJsESbghOozCETW9qPN481ctmnStS1SWy396EoDtdxt_hAi9BWPKN1irBAtk1BNNScUFvJzi3Ksp33H9JA2Ax8aPCZbI-oTGeNdLf-B7ILkfrRar_NiHVLBOvd5p8knvB6m6KdPTD9EZ-t7X030g" alt="Story Engine v3" class="aspect-video w-full object-cover">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Story Engine v3" class="aspect-video w-full object-cover">
           <div class="p-sm">
             <p class="font-semibold text-sm text-on-surface truncate">Story Engine v3</p>
             <p class="text-xs text-on-surface-variant mt-xs">Added 2h ago</p>
           </div>
         </a>
         <a href="../library_mobile/code.html" class="w-56 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnXWH2R7qTWNCMSh3GReKQO2w02vPTGXq0x2jGekydG_MBwPebQd_maGScTruw-nCFQOGFL7CJH6E4GYnp33JJV6hUlG9bdEAWvkLvJdzHQSSqFoWa7KK0IvJ5H4ZxI5SO1DO2mKzUXl3ee81M1s1q3zTyGODUoNkJnqXtjOhwIMP-vloEBaX_Scya5550bKgib9WfzVcsHBPK6DFX7lSdyl4z0UlTePI18hEgg7O20Jb0jLxAych3_ft6wPkllbA" alt="Face Lock Seed Pack" class="aspect-video w-full object-cover">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Face Lock Seed Pack" class="aspect-video w-full object-cover">
           <div class="p-sm">
             <p class="font-semibold text-sm text-on-surface truncate">Face Lock Seed Pack</p>
             <p class="text-xs text-on-surface-variant mt-xs">Added yesterday</p>
           </div>
         </a>
         <a href="../plugins_skills_mobile/code.html" class="w-56 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDBopJzzo1vCgjMUT9a_FIvgtQKCzz5Zzzj2No48wEtCNUzAfluKwnnr0mcXCwgTln1BfdoSg4wK1UsX3D-N0cHjy4rbURHmgwn29CVIBry89TCGvPu6fkKdoK28rt2HqQ-3GWPhQ6_TxyXRsoS652Rg0EfD69W7kOUb_6eBFH8Lk2be1fyiXH4rDJYa6i77Z4NBRp2sJyko-FP6CFkmvWTrwVol6o4o9mHcYzA4qj4DXWn9_SqzOdEbBc8w" alt="Voice Clone Preset" class="aspect-video w-full object-cover">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Voice Clone Preset" class="aspect-video w-full object-cover">
           <div class="p-sm">
             <p class="font-semibold text-sm text-on-surface truncate">Voice Clone Preset</p>
             <p class="text-xs text-on-surface-variant mt-xs">Added 3d ago</p>
@@ -287,14 +293,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex gap-sm overflow-x-auto pb-xs -mx-md px-md">
         <a href="../skill_detail_mobile/code.html" class="w-56 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqzbkrJ65QJjeDXK85YxBBGhVi3GPfdbXfbQxC7WjwUb3Ppn-A_HpUICa_PS6FAWon9Xe2R2ky5Qi0IQr4FiFE03iSc2BCjMDDnLT2FUQqQr5XDMNkX0mYygW-bfY06jGD3YZYvO9aGn8JsTVPuJ_pKiHgyG5O1LSEBFibiAvh21r11YA64TvEsHPbEpypgnba2MuYBWxk-amwkyFfYY7PAg6I9h4QFnJ2H64U4PmB9e-2w1Npd6hi0qdUNA" alt="Muse Auto-Cut Pro" class="aspect-video w-full object-cover">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Muse Auto-Cut Pro" class="aspect-video w-full object-cover">
           <div class="p-sm">
             <p class="font-semibold text-sm text-on-surface truncate">Muse Auto-Cut Pro</p>
             <p class="text-xs text-on-surface-variant mt-xs">Opened 15m ago</p>
           </div>
         </a>
         <a href="../library_mobile/code.html" class="w-56 shrink-0 bg-surface-container border border-outline-variant rounded-2xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQGows4v3PNSWCCjkNV6A-lBlXMcT1LsoRN_7Q_n-GkSVMjCHHtZdMRU43Fel40rwMjJE3u3YMKSfmCFyEsaYx18R9gaDlCF6HYnPPQH5qhGtKw0x1dsuHFMrvhWWh7VLm0XsdLxS0khm7qKpgY8JOJyT5mlElNCC9fqpG9H7TBey9ul5T8SMrP7siI5iOSuPHyGf6Ew5wLDrYMF6jrj4pGMLf-ydRdkdsy5KcKfjyPPgGJ0YQOW46OLTZ9A" alt="Cinematic Lighting Rig" class="aspect-video w-full object-cover">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Cinematic Lighting Rig" class="aspect-video w-full object-cover">
           <div class="p-sm">
             <p class="font-semibold text-sm text-on-surface truncate">Cinematic Lighting Rig</p>
             <p class="text-xs text-on-surface-variant mt-xs">Opened 4h ago</p>

@@ -93,7 +93,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
-</head>
+<style id="mbs-fix">
+html,body{overflow-x:hidden!important;max-width:100%}
+img{max-width:100%}
+img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 10px rgba(167,139,250,.95)) drop-shadow(0 0 26px rgba(124,58,237,.55))}
+</style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
+if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
+else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script></head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Fixed Glass Left Sidebar -->
@@ -105,18 +111,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
 
         <nav aria-label="Primary Navigation" class="flex flex-col gap-xs">
-          <a href="#home" class="flex items-center justify-between gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+          <a href="../home_desktop/code.html" class="flex items-center justify-between gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
             <span class="flex items-center gap-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span><span data-design-text-token="label-lg">Home</span></span>
           </a>
-          <a href="#library" class="flex items-center justify-between gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+          <a href="../library_desktop/code.html" class="flex items-center justify-between gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
             <span class="flex items-center gap-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder_special</span><span data-design-text-token="label-lg">Library</span></span>
             <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">84</span>
           </a>
-          <a href="#plugins" class="flex items-center justify-between gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+          <a href="../plugins_skills_desktop/code.html" class="flex items-center justify-between gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
             <span class="flex items-center gap-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">extension</span><span data-design-text-token="label-lg">Plugins &amp; Skills</span></span>
             <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">52</span>
           </a>
-          <a href="#accounts" aria-current="page" class="flex items-center justify-between gap-sm px-md py-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm">
+          <a href="../accounts_desktop/code.html" aria-current="page" class="flex items-center justify-between gap-sm px-md py-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm">
             <span class="flex items-center gap-md"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">manage_accounts</span><span data-design-text-token="label-lg">Accounts</span></span>
             <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">12</span>
           </a>
@@ -324,4 +330,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-</body></html>
+<script>(function(){try{
+var nav=document.querySelector('nav[aria-label="Primary Navigation"]');
+if(nav){var sb=nav.parentElement;
+sb.style.cssText+=';position:fixed;top:16px;bottom:16px;left:16px;width:228px;border-radius:22px;background:rgba(13,16,32,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(139,92,246,.35);box-shadow:0 18px 50px rgba(0,0,0,.5);padding:20px 14px;z-index:60;overflow-y:auto';
+var main=sb.nextElementSibling; if(main){main.style.marginLeft='260px';}}
+}catch(e){}})();</script></body></html>
