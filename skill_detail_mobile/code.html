@@ -222,4 +222,12 @@ else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/',
   </script>
 
 
-<script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script></body></html>
+<script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script><style>header.mbs-topbar{position:sticky!important;top:0;z-index:46;transition:all .25s ease}
+header.mbs-topbar.mbs-shrunk{margin:8px 10px 0!important;border-radius:22px!important;padding-top:6px!important;padding-bottom:6px!important;background:rgba(13,16,32,.92)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(139,92,246,.25)}
+header.mbs-topbar.mbs-shrunk img{width:30px!important;height:30px!important}
+</style><script>(function(){try{
+var h=document.querySelector('header'); if(!h) return;
+h.classList.add('mbs-topbar');
+function onScr(){ if(window.scrollY>24){ h.classList.add('mbs-shrunk'); } else { h.classList.remove('mbs-shrunk'); } }
+window.addEventListener('scroll',onScr,{passive:true}); onScr();
+}catch(e){}})();</script></body></html>
