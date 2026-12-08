@@ -105,19 +105,6 @@ img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 5px rgba(167,139,250,.45));backgr
 </style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
 if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
 else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}
-try{
-  var sk=null; var all=document.querySelectorAll('div,span,p');
-  for(var i2=0;i2<all.length;i2++){ if(all[i2].textContent.trim()==='Skills'){ sk=all[i2]; break; } }
-  if(sk){ var card=sk; while(card.parentElement && card.parentElement.children.length<2){ card=card.parentElement; }
-    var grid=card.parentElement;
-    if(grid && grid.children.length>=3){ grid.style.gridTemplateColumns='repeat(3,1fr)'; grid.style.gap='8px';
-      for(var g=0;g<grid.children.length;g++){ grid.children[g].style.padding='12px 10px'; } } }
-  var pin=findBlock('Pinned');
-  if(pin){ var row=null; var divs=pin.querySelectorAll('div');
-    for(var d=0;d<divs.length;d++){ var cs=getComputedStyle(divs[d]); if((cs.overflowX==='auto'||cs.overflowX==='scroll') && divs[d].children.length>0){ row=divs[d]; break; } }
-    if(row){ row.style.flexDirection='column'; row.style.overflowX='visible'; row.style.overflowY='visible';
-      for(var c2=0;c2<row.children.length;c2++){ var ch=row.children[c2]; ch.style.width='100%'; ch.style.minWidth='0'; ch.style.flexShrink='1'; } } }
-}catch(e){}
 }catch(e){}})();</script></head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
   <!-- Sticky Glass Header -->
@@ -362,6 +349,20 @@ var stats=statsGrid();
 var order=[pinned,sections,opened,added,stats];
 for(var j=0;j<order.length;j++){ if(order[j] && order[j].parentElement){ main.appendChild(order[j]); } }
 if(stats){ stats.style.gap='8px'; var nums=stats.querySelectorAll('div,span,p'); for(var n=0;n<nums.length;n++){ var t=nums[n].textContent.trim(); if(/^[0-9]+$/.test(t)){ nums[n].style.fontSize='20px'; } } var cards=stats.children; for(var c=0;c<cards.length;c++){ cards[c].style.padding='10px 12px'; } }
+
+try{
+  var sk=null; var all=document.querySelectorAll('div,span,p');
+  for(var i2=0;i2<all.length;i2++){ if(all[i2].textContent.trim()==='Skills'){ sk=all[i2]; break; } }
+  if(sk){ var card=sk; while(card.parentElement && card.parentElement.children.length<2){ card=card.parentElement; }
+    var grid=card.parentElement;
+    if(grid && grid.children.length>=3){ grid.style.gridTemplateColumns='repeat(3,1fr)'; grid.style.gap='8px';
+      for(var g=0;g<grid.children.length;g++){ grid.children[g].style.padding='12px 10px'; } } }
+  var pin=findBlock('Pinned');
+  if(pin){ var row=null; var divs=pin.querySelectorAll('div');
+    for(var d=0;d<divs.length;d++){ var cs=getComputedStyle(divs[d]); if((cs.overflowX==='auto'||cs.overflowX==='scroll') && divs[d].children.length>0){ row=divs[d]; break; } }
+    if(row){ row.style.flexDirection='column'; row.style.overflowX='visible'; row.style.overflowY='visible';
+      for(var c2=0;c2<row.children.length;c2++){ var ch=row.children[c2]; ch.style.width='100%'; ch.style.minWidth='0'; ch.style.flexShrink='1'; } } }
+}catch(e){}
 }catch(e){}})();</script><style>header.mbs-topbar{position:sticky!important;top:0;z-index:46;transition:all .25s ease}
 header.mbs-topbar.mbs-shrunk{margin:8px 10px 0!important;border-radius:22px!important;padding-top:6px!important;padding-bottom:6px!important;background:rgba(13,16,32,.92)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(139,92,246,.25)}
 header.mbs-topbar.mbs-shrunk img{width:30px!important;height:30px!important}
