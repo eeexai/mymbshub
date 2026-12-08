@@ -177,7 +177,7 @@ function killX(){
   var els=document.querySelectorAll('*');
   for(var i=0;i<els.length;i++){ var el=els[i]; if(el===document.documentElement||el===document.body) continue;
     var cs=getComputedStyle(el);
-    if((cs.overflowX==='auto'||cs.overflowX==='scroll') && el.children.length>1){
+    if((cs.overflowX==='auto'||cs.overflowX==='scroll') && el.children.length>1 && el.scrollWidth > el.clientWidth + 2){
       el.style.overflowX='visible'; el.style.flexWrap='wrap'; el.style.maxWidth='100%';
       for(var c=0;c<el.children.length;c++){ var ch=el.children[c]; ch.style.flexShrink='1'; if(window.innerWidth<820){ ch.style.width='calc(50% - 6px)'; ch.style.minWidth='0'; } }
     }
