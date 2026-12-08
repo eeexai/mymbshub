@@ -92,7 +92,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }[class*="sticky"]{position:static!important}/*mbs-nosticky*/
+</style>
 <style id="mbs-fix">
 html,body{overflow-x:clip!important;max-width:100%}
 *{scrollbar-width:none!important}
@@ -100,7 +101,7 @@ html,body{overflow-x:clip!important;max-width:100%}
 img{max-width:100%}
 img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 5px rgba(167,139,250,.45));background:transparent!important;border:none!important;box-shadow:none!important;mix-blend-mode:normal!important;border-radius:0!important}
 @media(max-width:819px){img[alt="MBS Hub logo"]{width:34px!important;height:34px!important;object-fit:contain!important}}
-@media(min-width:820px){header{position:sticky;top:10px;z-index:40;background:rgba(9,11,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px}}
+@media(min-width:820px){header{background:rgba(9,11,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px}}
 </style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
 if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
 else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script></head>
