@@ -98,7 +98,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Sticky Glass Header -->
   <header class="sticky top-0 z-30 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm flex items-center justify-between">
     <h1 class="font-display text-xl font-bold text-on-surface">Plugins &amp; Skills</h1>
-    <a href="../item-form-mobile/ItemFormMobile.html" class="min-h-[48px] px-md rounded-full bg-primary hover:bg-primary-bright text-on-primary text-xs font-semibold flex items-center gap-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
+    <a href="../add_edit_item_mobile/code.html" class="min-h-[48px] px-md rounded-full bg-primary hover:bg-primary-bright text-on-primary text-xs font-semibold flex items-center gap-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       <span>Add New</span>
     </a>
@@ -157,19 +157,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Floating Glass Pill Bottom Bar -->
   <nav aria-label="Main navigation" class="fixed bottom-md inset-x-md z-40 rounded-full bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant shadow-2xl px-md py-sm grid grid-cols-4 gap-xs">
-    <a href="../home-mobile/HomeMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <a href="../home_mobile/code.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
       <span class="text-[11px] font-medium">Home</span>
     </a>
-    <a href="../library-mobile/LibraryMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <a href="../library_mobile/code.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
       <span class="text-[11px] font-medium">Library</span>
     </a>
-    <a href="../plugins-mobile/PluginsMobile.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-primary-bright rounded-full bg-primary-container/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <a href="../plugins_skills_mobile/code.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-primary-bright rounded-full bg-primary-container/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24"></path></svg>
       <span class="text-[11px] font-semibold">Plugins</span>
     </a>
-    <a href="../accounts-mobile/AccountsMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <a href="../accounts_mobile/code.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
       <span class="text-[11px] font-medium">Accounts</span>
     </a>
@@ -232,7 +232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           emptyTitle.textContent = 'No items here yet';
           emptyDesc.textContent = 'Add a plugin or skill to this section.';
           emptyActionBtn.textContent = 'Add New Item';
-          emptyActionBtn.onclick = () => { window.location.href = '../item-form-mobile/ItemFormMobile.html'; };
+          emptyActionBtn.onclick = () => { window.location.href = '../add_edit_item_mobile/code.html'; };
         }
         return;
       }
@@ -240,7 +240,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       emptyState.classList.add('hidden');
       grid.innerHTML = filtered.map(p => `
         <article tabindex="0" class="bg-surface-container border border-outline-variant rounded-2xl overflow-hidden flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <a href="../skill-detail-mobile/SkillDetailMobile.html" class="relative aspect-video bg-surface-container-low block">
+          <a href="../skill_detail_mobile/code.html" class="relative aspect-video bg-surface-container-low block">
             <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
             <button type="button" data-star="${p.id}" aria-label="Toggle favorite" class="absolute top-xs right-xs w-9 h-9 rounded-full bg-surface-container-low/90 border border-outline-variant flex items-center justify-center ${p.starred ? 'text-primary-bright' : 'text-on-surface-variant'}">
               <svg class="w-4 h-4 ${p.starred ? 'fill-current' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -256,7 +256,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <span class="px-sm py-0.5 rounded-full bg-primary-container text-on-primary-container text-[11px] font-medium">${p.platform}</span>
               </div>
-              <a href="../skill-detail-mobile/SkillDetailMobile.html" class="block pt-xs">
+              <a href="../skill_detail_mobile/code.html" class="block pt-xs">
                 <h2 class="font-headline text-lg font-bold text-on-surface leading-tight">${p.name}</h2>
               </a>
               <div class="flex items-center gap-xs text-xs font-mono text-on-surface-variant">

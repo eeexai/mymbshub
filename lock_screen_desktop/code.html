@@ -113,7 +113,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-lg">Unlock</span>
         </button>
 
-        <button type="button" onclick="showToast(&#39;Fingerprint verified — Vault unlocked&#39;)" class="w-full min-h-[48px] inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface-container-low text-primary-bright border border-outline-variant font-label text-label-lg hover:border-primary-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+        <button type="button" onclick="showToast(&#39;Fingerprint verified — Vault unlocked&#39;); setTimeout(function(){ window.location.href = &#39;../home_desktop/code.html&#39;; }, 450)" class="w-full min-h-[48px] inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface-container-low text-primary-bright border border-outline-variant font-label text-label-lg hover:border-primary-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">fingerprint</span>
           <span data-design-text-token="label-lg">Fingerprint Unlock</span>
         </button>
@@ -133,7 +133,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function handleUnlock(e) {
       e.preventDefault();
       if (document.getElementById('vault-password').value.trim().length > 0) {
-        showToast('Vault unlocked');
+        showToast('Vault unlocked'); setTimeout(function(){ window.location.href = '../home_desktop/code.html'; }, 450);
       }
     }
   </script>

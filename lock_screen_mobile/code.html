@@ -117,7 +117,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </svg>
         </button>
 
-        <button type="button" onclick="showToast(&#39;Fingerprint verified — Vault unlocked&#39;)" class="w-full min-h-[48px] px-lg rounded-xl bg-surface-container-low border border-outline-variant text-primary-bright font-semibold text-sm flex items-center justify-center gap-xs hover:border-primary-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <button type="button" onclick="showToast(&#39;Fingerprint verified — Vault unlocked&#39;); setTimeout(function(){ window.location.href = &#39;../home_mobile/code.html&#39;; }, 450)" class="w-full min-h-[48px] px-lg rounded-xl bg-surface-container-low border border-outline-variant text-primary-bright font-semibold text-sm flex items-center justify-center gap-xs hover:border-primary-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M12 11c0 3.5-1.5 6.5-4 8.5M12 11a3 3 0 0 1 3 3c0 2.5-.8 4.8-2 6.5M9 11a3 3 0 0 1 6 0M6.5 11a5.5 5.5 0 0 1 11 0c0 3-.8 5.5-2 7.5M4 11a8 8 0 0 1 16 0"></path>
           </svg>
@@ -151,7 +151,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       showToast('Vault unlocked');
       setTimeout(() => {
-        window.location.href = '../home-mobile/HomeMobile.html';
+        window.location.href = '../home_mobile/code.html';
       }, 450);
     });
   </script>
