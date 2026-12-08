@@ -364,4 +364,17 @@ function killX(){
 }
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',killX); } else { killX(); }
 window.addEventListener('load',killX);
+}catch(e){}})();</script><script>(function(){try{
+var modal=document.getElementById('account-modal')||document.getElementById('accountModal');
+if(!modal) return;
+modal.style.alignItems='center'; modal.style.justifyContent='center';
+var open=false, pushed=false, fromPop=false;
+function isVis(){ return !modal.classList.contains('hidden'); }
+var mo=new MutationObserver(function(){
+  var v=isVis();
+  if(v && !open){ open=true; pushed=true; history.pushState({mbsModal:1},''); }
+  else if(!v && open){ open=false; if(pushed && !fromPop){ history.back(); } pushed=false; fromPop=false; }
+});
+mo.observe(modal,{attributes:true,attributeFilter:['class']});
+window.addEventListener('popstate',function(){ if(open && isVis()){ fromPop=true; modal.classList.add('hidden'); } });
 }catch(e){}})();</script></body></html>
