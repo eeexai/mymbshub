@@ -678,4 +678,18 @@ for(var j=0;j<sibs2.length;j++){ if(sibs2[j]!==sb && sibs2[j].querySelector && s
 var pvSpan=null; var all=document.querySelectorAll('span');
 for(var k=0;k<all.length;k++){ if(all[k].textContent.indexOf('Private Vault')>-1){ pvSpan=all[k]; break; } }
 if(pvSpan){ var fd=pvSpan.parentElement; if(fd && fd!==sb && !sb.contains(fd)){ sb.appendChild(fd); } if(fd){ fd.style.marginTop='auto'; fd.style.width='100%'; } pvSpan.style.whiteSpace='nowrap'; pvSpan.style.fontSize='10px'; }
-}catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script><style>/*mbs-mainfull*/@media(min-width:820px){main{max-width:none!important}}</style></body></html>
+}catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script><style>/*mbs-mainfull*/@media(min-width:820px){main{max-width:none!important}}</style><script>(function(){
+function dl(url, name){ var a=document.createElement('a'); a.href=url; a.download=name||''; document.body.appendChild(a); a.click(); a.remove(); }
+document.addEventListener('click', function(e){
+  var b=e.target.closest('[data-download],[data-action="zip"],[data-action="file"]'); if(!b) return;
+  var item=null;
+  try{ if(b.dataset.download!==undefined && typeof plugins!=='undefined') item=plugins.find(function(i){ return i.id===Number(b.dataset.download); }); }catch(err){}
+  try{ if(!item && typeof items!=='undefined' && b.dataset.id!==undefined) item=items.find(function(i){ return i.id===Number(b.dataset.id); }); }catch(err){}
+  if(item && item.file){ e.preventDefault(); e.stopPropagation(); var url=(item.file.indexOf('/')===0||item.file.indexOf('http')===0)?item.file:'/mymbshub/assets/files/'+item.file; dl(url, item.file.split('/').pop()); if(window.showToast) showToast('Downloading '+item.file); }
+}, true);
+})();</script><script>(function(){try{
+if(typeof items!=='undefined' && !items.some(function(i){ return i.id===9901; })){
+  items.push({id:9901, title:'Wildlife Master Prompt', section:'Prompts', type:'File', desc:'Wildlife documentary shorts — master instructions, hooks and script prompt.', tags:'wildlife prompt documentary', img:'/mymbshub/assets/covers/story.jpg', link:'', file:'wildlife-master-prompt.md', starred:true, order:0, opened:0});
+  if(typeof render==='function') render(); else if(typeof renderItems==='function') renderItems();
+}
+}catch(e){}})();</script></body></html>

@@ -409,4 +409,17 @@ var h=document.querySelector('header'); if(!h) return;
 h.classList.add('mbs-topbar');
 function onScr(){ if(window.scrollY>24){ h.classList.add('mbs-shrunk'); } else { h.classList.remove('mbs-shrunk'); } }
 window.addEventListener('scroll',onScr,{passive:true}); onScr();
+}catch(e){}})();</script><script>(function(){try{
+var raw=sessionStorage.getItem('mbsData');
+if(!raw){ location.href='../lock_screen_mobile/code.html'; return; }
+var data=JSON.parse(raw);
+var gmailById={}; (data.gmails||[]).forEach(function(g){ gmailById[g.id]=g; });
+function logoFor(p){ p=(p||'').toLowerCase(); if(p.indexOf('gmail')>-1||p.indexOf('google')>-1) return 'gmail'; if(p.indexOf('youtube')>-1) return 'youtube'; if(p.indexOf('claude')>-1) return 'claude'; if(p.indexOf('muse')>-1) return 'muse'; if(p.indexOf('eleven')>-1) return 'elevenlabs'; if(p.indexOf('ai studio')>-1||p.indexOf('aistudio')>-1) return 'aistudio'; return 'generic'; }
+if(typeof logos!=='undefined' && !logos.generic){ logos.generic='<svg class="w-6 h-6 text-primary-bright" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 13.2c-2.5 0-4.7-1-6.3-2.7C7.2 15.9 9.4 15 12 15s4.8.9 6.3 2.5c-1.6 1.7-3.8 2.7-6.3 2.7z"/></svg>'; }
+var items=[];
+(data.gmails||[]).forEach(function(g){ items.push({id:g.id, platform:'Gmail'+(g.category?' ('+g.category+')':''), logo:'gmail', email:g.email||'', isGmail:true, starred:!!g.starred, password:g.password||'', twofa:g.twofa||'', backup:g.backupCodes||''}); });
+(data.accounts||[]).forEach(function(a){ var gm=gmailById[a.gmailId]; items.push({id:a.id, platform:a.name||a.platform||'Account', logo:logoFor(a.platform||a.name), email:(gm?gm.email:(a.username||a.email||'')), isGmail:false, starred:!!a.starred, password:a.password||'', twofa:a.twofa||'', backup:a.backupCodes||''}); });
+items.sort(function(x,y){ return Number(y.starred)-Number(x.starred); });
+accounts.length=0; items.forEach(function(i){ accounts.push(i); });
+if(typeof render==='function') render();
 }catch(e){}})();</script></body></html>

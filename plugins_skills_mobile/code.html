@@ -360,4 +360,18 @@ var h=document.querySelector('header'); if(!h) return;
 h.classList.add('mbs-topbar');
 function onScr(){ if(window.scrollY>24){ h.classList.add('mbs-shrunk'); } else { h.classList.remove('mbs-shrunk'); } }
 window.addEventListener('scroll',onScr,{passive:true}); onScr();
+}catch(e){}})();</script><script>(function(){
+function dl(url, name){ var a=document.createElement('a'); a.href=url; a.download=name||''; document.body.appendChild(a); a.click(); a.remove(); }
+document.addEventListener('click', function(e){
+  var b=e.target.closest('[data-download],[data-action="zip"],[data-action="file"]'); if(!b) return;
+  var item=null;
+  try{ if(b.dataset.download!==undefined && typeof plugins!=='undefined') item=plugins.find(function(i){ return i.id===Number(b.dataset.download); }); }catch(err){}
+  try{ if(!item && typeof items!=='undefined' && b.dataset.id!==undefined) item=items.find(function(i){ return i.id===Number(b.dataset.id); }); }catch(err){}
+  if(item && item.file){ e.preventDefault(); e.stopPropagation(); var url=(item.file.indexOf('/')===0||item.file.indexOf('http')===0)?item.file:'/mymbshub/assets/files/'+item.file; dl(url, item.file.split('/').pop()); if(window.showToast) showToast('Downloading '+item.file); }
+}, true);
+})();</script><script>(function(){try{
+if(typeof plugins!=='undefined' && !plugins.some(function(p){ return p.id===9901; })){
+  plugins.push({id:9901, name:'Story 3D Shorts — Skill', platform:'Muse AI', channel:'MBS Hub', subs:'', version:'v1.0', size:'6.1 MB', img:'/mymbshub/assets/covers/director.jpg', link:'', file:'story-3d-shorts-skill.zip', starred:true, order:0, opened:0, tags:'skill 3d story shorts'});
+  if(typeof render==='function') render();
+}
 }catch(e){}})();</script></body></html>

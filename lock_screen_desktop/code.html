@@ -172,4 +172,24 @@ for(var j=0;j<sibs2.length;j++){ if(sibs2[j]!==sb && sibs2[j].querySelector && s
 var pvSpan=null; var all=document.querySelectorAll('span');
 for(var k=0;k<all.length;k++){ if(all[k].textContent.indexOf('Private Vault')>-1){ pvSpan=all[k]; break; } }
 if(pvSpan){ var fd=pvSpan.parentElement; if(fd && fd!==sb && !sb.contains(fd)){ sb.appendChild(fd); } if(fd){ fd.style.marginTop='auto'; fd.style.width='100%'; } pvSpan.style.whiteSpace='nowrap'; pvSpan.style.fontSize='10px'; }
-}catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script><script>(function(){
+function b64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+document.addEventListener('submit', async function(e){
+  var f=e.target; if(!f || (f.id!=='unlock-form' && f.id!=='unlockForm')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var inp=document.getElementById('vault-password')||document.getElementById('vaultPassword');
+  var pw=inp ? inp.value : ''; if(!pw) return;
+  var home = location.pathname.indexOf('mobile')>-1 ? '../home_mobile/code.html' : '../home_desktop/code.html';
+  try{
+    var res=await fetch('../vault.enc.json'); if(!res.ok) throw new Error('nf');
+    var enc=await res.json();
+    var base=await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(enc.salt), iterations:250000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    var pt=await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(enc.iv)}, key, b64(enc.ct));
+    var data=JSON.parse(new TextDecoder().decode(pt));
+    sessionStorage.setItem('mbsData', JSON.stringify(data));
+    if(window.showToast) showToast('Vault unlocked');
+    setTimeout(function(){ location.href=home; }, 350);
+  }catch(err){ if(window.showToast) showToast('Wrong password'); else alert('Wrong password'); }
+}, true);
+})();</script></body></html>
