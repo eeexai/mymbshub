@@ -680,6 +680,7 @@ for(var k=0;k<all.length;k++){ if(all[k].textContent.indexOf('Private Vault')>-1
 if(pvSpan){ var fd=pvSpan.parentElement; if(fd && fd!==sb && !sb.contains(fd)){ sb.appendChild(fd); } if(fd){ fd.style.marginTop='auto'; fd.style.width='100%'; } pvSpan.style.whiteSpace='nowrap'; pvSpan.style.fontSize='10px'; }
 }catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script><script>(function(){try{
 function killX(){
+  if(window.innerWidth>=820) return;
   var els=document.querySelectorAll('*');
   for(var i=0;i<els.length;i++){ var el=els[i]; if(el===document.documentElement||el===document.body) continue;
     var cs=getComputedStyle(el);
