@@ -356,20 +356,6 @@ var pvSpan=null; var all=document.querySelectorAll('span');
 for(var k=0;k<all.length;k++){ if(all[k].textContent.indexOf('Private Vault')>-1){ pvSpan=all[k]; break; } }
 if(pvSpan){ var fd=pvSpan.parentElement; if(fd && fd!==sb && !sb.contains(fd)){ sb.appendChild(fd); } if(fd){ fd.style.marginTop='auto'; fd.style.width='100%'; } pvSpan.style.whiteSpace='nowrap'; pvSpan.style.fontSize='10px'; }
 }catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script><script>(function(){try{
-function killX(){
-  if(window.innerWidth>=820) return;
-  var els=document.querySelectorAll('*');
-  for(var i=0;i<els.length;i++){ var el=els[i]; if(el===document.documentElement||el===document.body) continue;
-    var cs=getComputedStyle(el);
-    if((cs.overflowX==='auto'||cs.overflowX==='scroll') && el.children.length>1 && el.scrollWidth > el.clientWidth + 2){
-      el.style.overflowX='visible'; el.style.flexWrap='wrap'; el.style.maxWidth='100%';
-      for(var c=0;c<el.children.length;c++){ var ch=el.children[c]; ch.style.flexShrink='1'; if(window.innerWidth<820){ ch.style.width='calc(50% - 6px)'; ch.style.minWidth='0'; } }
-    }
-  }
-}
-if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',killX); } else { killX(); }
-window.addEventListener('load',killX);
-}catch(e){}})();</script><script>(function(){try{
 function findBlock(txt){var hs=document.querySelectorAll('h1,h2,h3,h4');for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim().indexOf(txt)===0){var el=hs[i];while(el.parentElement && el.parentElement.tagName!=='MAIN' && el.parentElement.parentElement && el.parentElement.parentElement.tagName!=='MAIN'){el=el.parentElement;}return el;}}return null;}
 function statsGrid(){var sp=null;var all=document.querySelectorAll('div,span,p');for(var i=0;i<all.length;i++){if(all[i].textContent.trim()==='Total Items'){sp=all[i];break;}}if(!sp)return null;var card=sp;while(card.parentElement && card.parentElement.children.length<2){card=card.parentElement;}return card.parentElement;}
 if(window.innerWidth>=820) return; var main=document.querySelector('main'); if(!main) return;
