@@ -371,4 +371,13 @@ var h=document.querySelector('header'); if(!h) return;
 h.classList.add('mbs-topbar');
 function onScr(){ if(window.scrollY>24){ h.classList.add('mbs-shrunk'); } else { h.classList.remove('mbs-shrunk'); } }
 window.addEventListener('scroll',onScr,{passive:true}); onScr();
+}catch(e){}})();</script><script>(function(){try{
+var h=document.querySelector('header');
+if(h){ var els=h.querySelectorAll('a,button');
+  for(var i=0;i<els.length;i++){ var el=els[i]; var ic=el.querySelector('.material-symbols-outlined');
+    var txt=el.textContent.replace(/\s+/g,' ').trim();
+    if(ic && (txt===ic.textContent.trim() || txt.length<=2)){ el.style.width='36px'; el.style.height='36px'; el.style.minWidth='36px'; el.style.minHeight='36px'; ic.style.fontSize='18px'; } } }
+var all=document.querySelectorAll('a,button');
+for(var j=0;j<all.length;j++){ var b=all[j]; var t=b.textContent.replace(/\s+/g,' ').trim();
+  if(/add new/i.test(t) && t.length<24){ b.style.padding='8px 14px'; b.style.minHeight='36px'; b.style.fontSize='13px'; b.style.borderRadius='999px'; } }
 }catch(e){}})();</script></body></html>
