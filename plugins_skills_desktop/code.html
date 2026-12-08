@@ -104,7 +104,7 @@ img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 5px rgba(167,139,250,.45));backgr
 @media(min-width:820px){header{background:rgba(9,11,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px}}
 </style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
 if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
-else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script></head>
+else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script><link rel="manifest" href="/mymbshub/manifest.webmanifest"><meta name="theme-color" content="#0a0a26"><link rel="apple-touch-icon" href="/mymbshub/assets/icons/icon-192.png"></head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Fixed Glass Left Sidebar -->
@@ -200,7 +200,33 @@ else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/',
 
         <!-- Matte Dark Plugin Cards (Both Open Link + Download ZIP) -->
         <section role="tabpanel" id="panel-muse" aria-labelledby="tab-muse" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
-          <article data-search="muse scene director mbs history vault" class="plugin-card relative bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full hover:border-primary-bright transition-colors">
+          <article data-search="muse video editor skill earnogram" class="plugin-card relative bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full hover:border-primary-bright transition-colors">
+<button type="button" onclick="toggleStar(this)" aria-label="Pin as favorite" class="absolute top-sm left-sm z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 text-primary-bright flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span></button>
+<img src="/mymbshub/assets/covers/museeditor.jpg" alt="Muse Video Editor skill" class="aspect-video w-full object-cover">
+<div class="p-md flex flex-col gap-md flex-1">
+<div class="flex items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+<div class="flex flex-col">
+<span class="font-mono text-mono-sm text-on-surface-variant">SKILL BY</span>
+<span class="font-title text-title-md text-on-surface">Earnogram</span>
+<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Video editing runbook</span>
+</div>
+<a href="https://earnogram.com/article-detail?id=art-1796678994889" target="_blank" rel="noopener" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-primary-bright shrink-0"><span>Visit</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span></a>
+</div>
+<div class="flex flex-col gap-xs">
+<h2 class="font-title text-title-lg text-on-surface">Muse Video Editor</h2>
+<p class="font-mono text-mono-sm text-on-surface-variant">muse-video-editor-skill.zip</p>
+<div class="flex items-center gap-sm pt-xs">
+<span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">v1.0.0</span>
+<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">32 KB</span>
+</div>
+</div>
+</div>
+<footer class="p-md pt-0 grid grid-cols-2 gap-sm">
+<a href="https://earnogram.com/article-detail?id=art-1796678994889" target="_blank" rel="noopener" class="min-h-[44px] inline-flex items-center justify-center gap-xs px-sm py-sm rounded-md bg-primary text-on-primary font-label text-label-sm"><span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span><span>Open Link</span></a>
+<button type="button" data-file="muse-video-editor-skill.zip" class="min-h-[44px] inline-flex items-center justify-center gap-xs px-sm py-sm rounded-md bg-danger text-on-danger font-label text-label-sm"><span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_zip</span><span>Download ZIP</span></button>
+</footer>
+</article>
+<article data-search="muse scene director mbs history vault" class="plugin-card relative bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full hover:border-primary-bright transition-colors">
             <button type="button" onclick="toggleStar(this)" aria-label="Pin as favorite" class="absolute top-sm left-sm z-10 w-8 h-8 rounded-full bg-surface-container-lowest/80 text-primary-bright flex items-center justify-center">
               <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
             </button>
@@ -431,4 +457,11 @@ if(typeof plugins!=='undefined' && !plugins.some(function(p){ return p.id===9901
   plugins.push({id:9901, name:'Story 3D Shorts — Skill', platform:'Muse AI', channel:'MBS Hub', subs:'', version:'v1.0', size:'6.1 MB', img:'/mymbshub/assets/covers/director.jpg', link:'', file:'story-3d-shorts-skill.zip', starred:true, order:0, opened:0, tags:'skill 3d story shorts'});
   if(typeof render==='function') render();
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script>document.addEventListener('click',function(e){
+var b=e.target.closest('[data-file]'); if(!b) return;
+e.preventDefault(); e.stopPropagation();
+var a=document.createElement('a'); a.href='/mymbshub/assets/files/'+b.getAttribute('data-file'); a.download=b.getAttribute('data-file');
+document.body.appendChild(a); a.click(); a.remove();
+},true);</script>
+<script>if('serviceWorker' in navigator){ navigator.serviceWorker.register('/mymbshub/sw.js').catch(function(){}); }</script>
+</body></html>

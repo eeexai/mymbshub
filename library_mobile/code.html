@@ -105,7 +105,7 @@ img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 5px rgba(167,139,250,.45));backgr
 header.mbs-topbar [class*="text-headline"],header.mbs-topbar [class*="text-title-lg"]{font-size:16px!important}/*mbs-slim*/
 </style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
 if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
-else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script></head>
+else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script><link rel="manifest" href="/mymbshub/manifest.webmanifest"><meta name="theme-color" content="#0a0a26"><link rel="apple-touch-icon" href="/mymbshub/assets/icons/icon-192.png"></head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
   <!-- Sticky Glass Header -->
   <header class="sticky top-0 z-30 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm flex items-center justify-between gap-sm">
@@ -682,4 +682,5 @@ if(typeof items!=='undefined' && !items.some(function(i){ return i.id===9901; })
   items.push({id:9901, title:'Wildlife Master Prompt', section:'Prompts', type:'File', desc:'Wildlife documentary shorts — master instructions, hooks and script prompt.', tags:'wildlife prompt documentary', img:'/mymbshub/assets/covers/story.jpg', link:'', file:'wildlife-master-prompt.md', starred:true, order:0, opened:0});
   if(typeof render==='function') render(); else if(typeof renderItems==='function') renderItems();
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script>if('serviceWorker' in navigator){ navigator.serviceWorker.register('/mymbshub/sw.js').catch(function(){}); }</script>
+</body></html>

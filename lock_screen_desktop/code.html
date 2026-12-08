@@ -109,7 +109,7 @@ html,body{height:100%!important;overflow:hidden!important}
 main{min-height:100dvh!important} main section{max-height:calc(100dvh - 24px);overflow-y:auto}
 #unlock-form button{min-height:48px!important}
 #unlockForm button{min-height:48px!important}
-</style></head>
+</style><link rel="manifest" href="/mymbshub/manifest.webmanifest"><meta name="theme-color" content="#0a0a26"><link rel="apple-touch-icon" href="/mymbshub/assets/icons/icon-192.png"></head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <main class="min-h-[1024px] flex items-center justify-center p-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <section aria-label="Vault Unlock" class="w-full max-w-md bg-surface-container border border-outline-variant rounded-xl shadow-2xl p-xl flex flex-col gap-lg">
@@ -192,4 +192,5 @@ document.addEventListener('submit', async function(e){
     setTimeout(function(){ location.href=home; }, 350);
   }catch(err){ if(window.showToast) showToast('Wrong password'); else alert('Wrong password'); }
 }, true);
-})();</script></body></html>
+})();</script><script>if('serviceWorker' in navigator){ navigator.serviceWorker.register('/mymbshub/sw.js').catch(function(){}); }</script>
+</body></html>

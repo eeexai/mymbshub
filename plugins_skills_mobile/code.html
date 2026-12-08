@@ -105,7 +105,7 @@ img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 5px rgba(167,139,250,.45));backgr
 header.mbs-topbar [class*="text-headline"],header.mbs-topbar [class*="text-title-lg"]{font-size:16px!important}/*mbs-slim*/
 </style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
 if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
-else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script></head>
+else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script><link rel="manifest" href="/mymbshub/manifest.webmanifest"><meta name="theme-color" content="#0a0a26"><link rel="apple-touch-icon" href="/mymbshub/assets/icons/icon-192.png"></head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
   <!-- Sticky Glass Header -->
   <header class="sticky top-0 z-30 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm flex items-center justify-between">
@@ -374,4 +374,11 @@ if(typeof plugins!=='undefined' && !plugins.some(function(p){ return p.id===9901
   plugins.push({id:9901, name:'Story 3D Shorts — Skill', platform:'Muse AI', channel:'MBS Hub', subs:'', version:'v1.0', size:'6.1 MB', img:'/mymbshub/assets/covers/director.jpg', link:'', file:'story-3d-shorts-skill.zip', starred:true, order:0, opened:0, tags:'skill 3d story shorts'});
   if(typeof render==='function') render();
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script>(function(){try{
+if(typeof plugins!=='undefined' && !plugins.some(function(p){return p.id===9903;})){
+  plugins.push({ id: 9903, name: 'Muse Video Editor', platform: 'Muse AI', channel: 'Earnogram', subs: '', version: 'v1.0.0', size: '32 KB', img: '/mymbshub/assets/covers/museeditor.jpg', link: 'https://earnogram.com/article-detail?id=art-1796678994889', file: 'muse-video-editor-skill.zip', starred: false, order: 0, opened: 0, tags: 'muse video editor skill editing' });
+  if(typeof render==='function') render();
+}
+}catch(e){}})();</script>
+<script>if('serviceWorker' in navigator){ navigator.serviceWorker.register('/mymbshub/sw.js').catch(function(){}); }</script>
+</body></html>
