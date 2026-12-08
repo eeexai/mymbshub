@@ -94,9 +94,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 <style id="mbs-fix">
-html,body{overflow-x:hidden!important;max-width:100%}
+html,body{overflow-x:clip!important;max-width:100%}
+*{scrollbar-width:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 img{max-width:100%}
-img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 10px rgba(167,139,250,.95)) drop-shadow(0 0 26px rgba(124,58,237,.55))}
+img[alt="MBS Hub logo"]{filter:drop-shadow(0 0 5px rgba(167,139,250,.45));background:transparent!important;border:none!important;box-shadow:none!important;mix-blend-mode:normal!important;border-radius:0!important}
+@media(max-width:819px){img[alt="MBS Hub logo"]{width:34px!important;height:34px!important;object-fit:contain!important}}
+@media(min-width:820px){header{position:sticky;top:10px;z-index:40;background:rgba(9,11,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px}}
 </style><script>(function(){try{var p=location.pathname,w=window.innerWidth;
 if(p.indexOf('_desktop/')>-1&&w<820){location.replace(p.replace('_desktop/','_mobile/'));}
 else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/','_desktop/'));}}catch(e){}})();</script></head>
@@ -285,7 +289,7 @@ else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/',
                 <button type="button" onclick="openDeleteModal()" class="w-full text-left px-sm py-xs rounded-lg text-label-sm text-danger hover:bg-surface-container">Delete</button>
               </div>
             </div>
-            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Cinematic Flow Master Prompt preview" class="aspect-video w-full object-cover">
+            <img src="/mymbshub/assets/covers/lighting.jpg" alt="Cinematic Flow Master Prompt preview" class="aspect-video w-full object-cover">
             <div class="p-md flex flex-col gap-sm flex-1">
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cinematic Flow Master Prompt</h2>
               <div class="flex flex-wrap items-center gap-xs">
@@ -316,7 +320,7 @@ else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/',
                 <button type="button" onclick="openDeleteModal()" class="w-full text-left px-sm py-xs rounded-lg text-label-sm text-danger hover:bg-surface-container">Delete</button>
               </div>
             </div>
-            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Claude Retention Script Skill preview" class="aspect-video w-full object-cover">
+            <img src="/mymbshub/assets/covers/story.jpg" alt="Claude Retention Script Skill preview" class="aspect-video w-full object-cover">
             <div class="p-md flex flex-col gap-sm flex-1">
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Claude Retention Script Skill</h2>
               <div class="flex flex-wrap items-center gap-xs">
@@ -348,7 +352,7 @@ else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/',
                 <button type="button" onclick="openDeleteModal()" class="w-full text-left px-sm py-xs rounded-lg text-label-sm text-danger hover:bg-surface-container">Delete</button>
               </div>
             </div>
-            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20225%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231b1035%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c3aed%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27225%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%27200%27%20y%3D%27122%27%20font-family%3D%27sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4b5fd%27%20text-anchor%3D%27middle%27%3EMBS%20Hub%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Character Consistency Pack preview" class="aspect-video w-full object-cover">
+            <img src="/mymbshub/assets/covers/director.jpg" alt="Character Consistency Pack preview" class="aspect-video w-full object-cover">
             <div class="p-md flex flex-col gap-sm flex-1">
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Character Consistency Pack</h2>
               <div class="flex flex-wrap items-center gap-xs">
@@ -667,9 +671,10 @@ while(el.parentElement){
   el=p;
 }
 var sb=el;
-sb.style.cssText+=';position:fixed;top:16px;bottom:16px;left:16px;width:228px;border-radius:22px;background:rgba(13,16,32,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(139,92,246,.35);box-shadow:0 18px 50px rgba(0,0,0,.5);padding:20px 14px;z-index:60;overflow-y:auto';
+sb.style.cssText+=';position:fixed;top:16px;bottom:16px;left:16px;width:228px;border-radius:22px;background:rgba(13,16,32,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(139,92,246,.35);box-shadow:0 18px 50px rgba(0,0,0,.5);padding:20px 14px;z-index:60;overflow-y:auto;display:flex;flex-direction:column';
 var sibs2=sb.parentElement.children;
-for(var j=0;j<sibs2.length;j++){ if(sibs2[j]!==sb){ sibs2[j].style.marginLeft='260px'; } }
-var spans=sb.querySelectorAll('span');
-for(var k=0;k<spans.length;k++){ if(spans[k].textContent.indexOf('Private Vault')>-1){ spans[k].style.whiteSpace='nowrap'; spans[k].style.fontSize='10px'; if(spans[k].parentElement){ spans[k].parentElement.style.flexWrap='nowrap'; } break; } }
-}catch(e){}})();</script></body></html>
+for(var j=0;j<sibs2.length;j++){ if(sibs2[j]!==sb && sibs2[j].querySelector && sibs2[j].querySelector('main,header')){ sibs2[j].style.marginLeft='260px'; } }
+var pvSpan=null; var all=document.querySelectorAll('span');
+for(var k=0;k<all.length;k++){ if(all[k].textContent.indexOf('Private Vault')>-1){ pvSpan=all[k]; break; } }
+if(pvSpan){ var fd=pvSpan.parentElement; if(fd && fd!==sb && !sb.contains(fd)){ sb.appendChild(fd); } if(fd){ fd.style.marginTop='auto'; fd.style.width='100%'; } pvSpan.style.whiteSpace='nowrap'; pvSpan.style.fontSize='10px'; }
+}catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script></body></html>
