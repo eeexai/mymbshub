@@ -1,0 +1,14 @@
+{
+  "name": "MBS Hub",
+  "short_name": "MBS Hub",
+  "description": "MBS Hub — private content library and accounts vault",
+  "start_url": "/mymbshub/",
+  "scope": "/mymbshub/",
+  "display": "standalone",
+  "background_color": "#0a0a26",
+  "theme_color": "#0a0a26",
+  "icons": [
+    { "src": "/mymbshub/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/mymbshub/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
