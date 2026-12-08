@@ -250,4 +250,17 @@ for(var j=0;j<sibs2.length;j++){ if(sibs2[j]!==sb && sibs2[j].querySelector && s
 var pvSpan=null; var all=document.querySelectorAll('span');
 for(var k=0;k<all.length;k++){ if(all[k].textContent.indexOf('Private Vault')>-1){ pvSpan=all[k]; break; } }
 if(pvSpan){ var fd=pvSpan.parentElement; if(fd && fd!==sb && !sb.contains(fd)){ sb.appendChild(fd); } if(fd){ fd.style.marginTop='auto'; fd.style.width='100%'; } pvSpan.style.whiteSpace='nowrap'; pvSpan.style.fontSize='10px'; }
-}catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script>(function(){try{document.querySelectorAll('img[alt="MBS Hub logo"]').forEach(function(im){im.src='/mymbshub/assets/mbs-mark-transparent.png';});}catch(e){}})();</script><script>(function(){try{
+function killX(){
+  var els=document.querySelectorAll('*');
+  for(var i=0;i<els.length;i++){ var el=els[i]; if(el===document.documentElement||el===document.body) continue;
+    var cs=getComputedStyle(el);
+    if((cs.overflowX==='auto'||cs.overflowX==='scroll') && el.children.length>1){
+      el.style.overflowX='visible'; el.style.flexWrap='wrap'; el.style.maxWidth='100%';
+      for(var c=0;c<el.children.length;c++){ var ch=el.children[c]; ch.style.flexShrink='1'; if(window.innerWidth<820){ ch.style.width='calc(50% - 6px)'; ch.style.minWidth='0'; } }
+    }
+  }
+}
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',killX); } else { killX(); }
+window.addEventListener('load',killX);
+}catch(e){}})();</script></body></html>
