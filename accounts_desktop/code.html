@@ -370,10 +370,11 @@ var raw=sessionStorage.getItem('mbsData');
 if(!raw){ location.href='../lock_screen_desktop/code.html'; return; }
 var data=JSON.parse(raw);
 var gmailById={}; (data.gmails||[]).forEach(function(g){ gmailById[g.id]=g; });
+function bc(v){ if(!v) return ''; return Array.isArray(v)? v.join(', ') : String(v).replace(/\n/g, ', '); }
 function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 var obj={};
-(data.gmails||[]).forEach(function(g){ var id='g'+g.id; obj[id]={__id:id, title:g.platform||'Gmail', email:g.email||'', pass:g.password||'', twofa:g.twofa||'', backup:(g.backupCodes||[]).join(', '), isGmail:true, starred:!!g.starred, link:''}; });
-(data.accounts||[]).forEach(function(a){ var gm=gmailById[a.gmailId]; var id='a'+a.id; obj[id]={__id:id, title:a.platform||a.name||'Account', email:gm?gm.email:(a.gmail||''), pass:a.password||'', twofa:a.twofa||'', backup:(a.backupCodes||[]).join(', '), isGmail:false, starred:!!a.starred, link:a.link||''}; });
+(data.gmails||[]).forEach(function(g){ var id='g'+g.id; obj[id]={__id:id, title:g.platform||'Gmail', email:g.email||'', pass:g.password||'', twofa:g.twofa||'', backup:bc(g.backupCodes), isGmail:true, starred:!!g.starred, link:''}; });
+(data.accounts||[]).forEach(function(a){ var gm=gmailById[a.gmailId]; var id='a'+a.id; obj[id]={__id:id, title:a.platform||a.name||'Account', email:gm?gm.email:(a.gmail||''), pass:a.password||'', twofa:a.twofa||'', backup:bc(a.backupCodes), isGmail:false, starred:!!a.starred, link:a.link||''}; });
 accounts=obj;
 function cardHTML(a, count){
   var letter=esc((a.title||'?').trim().charAt(0).toUpperCase()||'?');

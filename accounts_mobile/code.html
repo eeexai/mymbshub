@@ -414,12 +414,13 @@ var raw=sessionStorage.getItem('mbsData');
 if(!raw){ location.href='../lock_screen_mobile/code.html'; return; }
 var data=JSON.parse(raw);
 var gmailById={}; (data.gmails||[]).forEach(function(g){ gmailById[g.id]=g; });
+function bc(v){ if(!v) return ''; return Array.isArray(v)? v.join(', ') : String(v).replace(/\n/g, ', '); }
 function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function logoKey(p){ p=(p||'').toLowerCase(); if(p.indexOf('youtube')>-1) return 'youtube'; if(p.indexOf('claude')>-1) return 'claude'; if(p.indexOf('eleven')>-1) return 'elevenlabs'; if(p.indexOf('ai studio')>-1||p.indexOf('aistudio')>-1) return 'aistudio'; if(p.indexOf('muse')>-1) return 'muse'; return 'generic'; }
 if(!logos.generic){ logos.generic='<svg class="w-6 h-6 text-primary-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'; }
 var items=[];
-(data.gmails||[]).forEach(function(g){ items.push({id:'g'+g.id, platform:g.platform||'Gmail', logo:'gmail', email:g.email||'', isGmail:true, starred:!!g.starred, password:g.password||'', twofa:g.twofa||'', backup:(g.backupCodes||[]).join(', '), link:''}); });
-(data.accounts||[]).forEach(function(a){ var gm=gmailById[a.gmailId]; items.push({id:'a'+a.id, platform:a.platform||a.name||'Account', logo:logoKey(a.platform||a.name), email:gm?gm.email:(a.gmail||''), isGmail:false, starred:!!a.starred, password:a.password||'', twofa:a.twofa||'', backup:(a.backupCodes||[]).join(', '), link:a.link||''}); });
+(data.gmails||[]).forEach(function(g){ items.push({id:'g'+g.id, platform:g.platform||'Gmail', logo:'gmail', email:g.email||'', isGmail:true, starred:!!g.starred, password:g.password||'', twofa:g.twofa||'', backup:bc(g.backupCodes), link:''}); });
+(data.accounts||[]).forEach(function(a){ var gm=gmailById[a.gmailId]; items.push({id:'a'+a.id, platform:a.platform||a.name||'Account', logo:logoKey(a.platform||a.name), email:gm?gm.email:(a.gmail||''), isGmail:false, starred:!!a.starred, password:a.password||'', twofa:a.twofa||'', backup:bc(a.backupCodes), link:a.link||''}); });
 items.sort(function(x,y){ return Number(y.starred)-Number(x.starred); });
 accounts.splice(0, accounts.length); items.forEach(function(it){ accounts.push(it); });
 function cardHTML(acc, count){
