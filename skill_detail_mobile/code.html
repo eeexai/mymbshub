@@ -228,7 +228,7 @@ header.mbs-topbar.mbs-shrunk{margin:8px 10px 0!important;border-radius:22px!impo
 header.mbs-topbar.mbs-shrunk img{width:30px!important;height:30px!important}
 </style><script>(function(){try{
 var h=document.querySelector('header');
-if(h){ h.style.paddingTop='8px'; h.style.paddingBottom='8px';
+if(h){
   var els=h.querySelectorAll('a,button');
   for(var i=0;i<els.length;i++){ var el=els[i];
     var ic=el.querySelector('.material-symbols-outlined')||el.querySelector('svg');
@@ -251,4 +251,9 @@ if(h){ var els=h.querySelectorAll('a,button');
 var all=document.querySelectorAll('a,button');
 for(var j=0;j<all.length;j++){ var b=all[j]; var t=b.textContent.replace(/\s+/g,' ').trim();
   if(/add new/i.test(t) && t.length<24){ b.style.padding='8px 14px'; b.style.minHeight='36px'; b.style.fontSize='13px'; b.style.borderRadius='999px'; } }
+}catch(e){}})();</script><script>(function(){try{
+var h=document.querySelector('header'); if(!h) return;
+h.classList.add('mbs-topbar');
+function onScr(){ if(window.scrollY>24){ h.classList.add('mbs-shrunk'); } else { h.classList.remove('mbs-shrunk'); } }
+window.addEventListener('scroll',onScr,{passive:true}); onScr();
 }catch(e){}})();</script></body></html>
