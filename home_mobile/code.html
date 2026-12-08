@@ -362,15 +362,12 @@ var stats=statsGrid();
 var order=[pinned,sections,opened,added,stats];
 for(var j=0;j<order.length;j++){ if(order[j] && order[j].parentElement){ main.appendChild(order[j]); } }
 if(stats){ stats.style.gap='8px'; var nums=stats.querySelectorAll('div,span,p'); for(var n=0;n<nums.length;n++){ var t=nums[n].textContent.trim(); if(/^[0-9]+$/.test(t)){ nums[n].style.fontSize='20px'; } } var cards=stats.children; for(var c=0;c<cards.length;c++){ cards[c].style.padding='10px 12px'; } }
-}catch(e){}})();</script><script>(function(){try{
-if(window.innerWidth>=820) return;
-var main=document.querySelector('main'); if(!main) return;
-var inp=document.querySelector('input[type="search"]')||document.querySelector('input[placeholder*="Search"]');
-if(!inp) return;
-var pill=inp; while(pill.parentElement && pill.parentElement!==main && pill.parentElement.tagName!=='HEADER' && pill.parentElement.tagName!=='BODY'){ if((pill.className||'').toString().indexOf('rounded')>-1) break; pill=pill.parentElement; }
-if(!pill || pill.parentElement===main) return;
-pill.style.position='sticky'; pill.style.top='8px'; pill.style.zIndex='45';
-pill.style.background='rgba(13,16,32,.92)'; pill.style.backdropFilter='blur(12px)'; pill.style.webkitBackdropFilter='blur(12px)';
-pill.style.boxShadow='0 8px 24px rgba(0,0,0,.45)';
-main.insertBefore(pill, main.firstChild);
+}catch(e){}})();</script><style>header.mbs-topbar{position:sticky!important;top:0;z-index:46;transition:all .25s ease}
+header.mbs-topbar.mbs-shrunk{margin:8px 10px 0!important;border-radius:22px!important;padding-top:6px!important;padding-bottom:6px!important;background:rgba(13,16,32,.92)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(139,92,246,.25)}
+header.mbs-topbar.mbs-shrunk img{width:30px!important;height:30px!important}
+</style><script>(function(){try{
+var h=document.querySelector('header'); if(!h) return;
+h.classList.add('mbs-topbar');
+function onScr(){ if(window.scrollY>24){ h.classList.add('mbs-shrunk'); } else { h.classList.remove('mbs-shrunk'); } }
+window.addEventListener('scroll',onScr,{passive:true}); onScr();
 }catch(e){}})();</script></body></html>
