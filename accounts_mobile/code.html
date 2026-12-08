@@ -423,23 +423,39 @@ var items=[];
 (data.accounts||[]).forEach(function(a){ var gm=gmailById[a.gmailId]; items.push({id:'a'+a.id, platform:a.platform||a.name||'Account', logo:logoKey(a.platform||a.name), email:gm?gm.email:(a.gmail||''), isGmail:false, starred:!!a.starred, password:a.password||'', twofa:a.twofa||'', backup:bc(a.backupCodes), link:a.link||''}); });
 items.sort(function(x,y){ return Number(y.starred)-Number(x.starred); });
 accounts.splice(0, accounts.length); items.forEach(function(it){ accounts.push(it); });
+function platOf(a){ var p=(a.platform||'Other').trim(); return p||'Other'; }
 function cardHTML(acc, count){
-  var h='<article tabindex="0" data-acc-id="'+acc.id+'" class="acc-card bg-surface-container border border-outline-variant rounded-2xl p-md flex items-center gap-md hover:border-primary/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">'
+  return '<article tabindex="0" data-acc-id="'+acc.id+'" class="acc-card bg-surface-container border border-outline-variant rounded-2xl p-md flex items-center gap-md hover:border-primary/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">'
   +'<div class="w-12 h-12 rounded-2xl bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">'+logos[acc.logo]+'</div>'
   +'<div class="min-w-0 flex-1"><h2 class="font-semibold text-base text-on-surface truncate">'+esc(acc.platform)+'</h2>'
   +'<button type="button" data-gmail-link="'+esc(acc.email)+'" class="text-xs font-mono text-primary-bright hover:underline truncate block max-w-full text-left">'+esc(acc.email)+'</button>'
   +(count!=null?'<p class="text-[11px] text-on-surface-variant mt-xs">'+count+' accounts on this Gmail</p>':'')
   +'</div></article>';
-  return h;
 }
+var curPlat=null;
 render = function(){
-  var gmails=accounts.filter(function(a){ return a.isGmail; });
-  var others=accounts.filter(function(a){ return !a.isGmail && !accounts.some(function(g){ return g.isGmail && g.email===a.email; }); });
-  var h='<div class="col-span-full font-headline text-base font-bold text-on-surface">Gmail Accounts</div>';
-  h+=gmails.map(function(g){ var n=accounts.filter(function(a){ return !a.isGmail && a.email===g.email; }).length; return cardHTML(g, n); }).join('');
-  if(others.length){ h+='<div class="col-span-full font-headline text-base font-bold text-on-surface pt-md">Other Accounts</div>'; h+=others.map(function(a){ return cardHTML(a, null); }).join(''); }
-  grid.innerHTML=h;
+  if(curPlat===null){
+    var list=[{name:'Gmail', count:accounts.filter(function(a){return a.isGmail;}).length, logo:'gmail', key:'__gmail'}];
+    var seen={};
+    accounts.forEach(function(a){ if(a.isGmail) return; var p=platOf(a); var k=p.toLowerCase(); if(!seen[k]){ seen[k]={name:p, count:0, logo:a.logo, key:k}; list.push(seen[k]); } seen[k].count++; });
+    var h='<div class="col-span-full font-headline text-base font-bold text-on-surface">Accounts</div>';
+    h+=list.map(function(p){ return '<article data-plat="'+esc(p.key)+'" class="plat-card bg-surface-container border border-outline-variant rounded-2xl p-md flex items-center gap-md cursor-pointer hover:border-primary/50 transition-colors"><div class="w-12 h-12 rounded-2xl bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">'+logos[p.logo]+'</div><div class="min-w-0 flex-1"><h2 class="font-semibold text-base text-on-surface truncate">'+esc(p.name)+'</h2><p class="text-[11px] text-on-surface-variant mt-xs">'+p.count+' accounts</p></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></article>'; }).join('');
+    grid.innerHTML=h; return;
+  }
+  var back='<div class="col-span-full"><button type="button" data-back="1" class="inline-flex items-center gap-xs text-sm font-semibold text-primary-bright py-xs"><span class="material-symbols-outlined">arrow_back</span>All Platforms</button></div>';
+  if(curPlat==='__gmail'){
+    var gmails=accounts.filter(function(a){ return a.isGmail; });
+    grid.innerHTML=back+'<div class="col-span-full font-headline text-base font-bold text-on-surface">Gmail Accounts</div>'+gmails.map(function(g){ var n=accounts.filter(function(a){ return !a.isGmail && a.email===g.email; }).length; return cardHTML(g, n); }).join('');
+  } else {
+    var list2=accounts.filter(function(a){ return !a.isGmail && platOf(a).toLowerCase()===curPlat; });
+    var nm=list2.length?platOf(list2[0]):'Accounts';
+    grid.innerHTML=back+'<div class="col-span-full font-headline text-base font-bold text-on-surface">'+esc(nm)+' Accounts</div>'+list2.map(function(a){ return cardHTML(a, null); }).join('');
+  }
 };
+grid.addEventListener('click', function(e){
+  var pc=e.target.closest('[data-plat]'); if(pc){ curPlat=pc.getAttribute('data-plat'); render(); window.scrollTo(0,0); return; }
+  var bk=e.target.closest('[data-back]'); if(bk){ curPlat=null; render(); window.scrollTo(0,0); }
+});
 render();
 var _openAccount = openAccount;
 openAccount = function(id){ _openAccount(id); try{
