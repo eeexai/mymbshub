@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBS Hub — Accounts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-bright': '#A78BFA',
+        'on-primary-bright': '#1E0A45',
+        'primary-container': '#2A1B52',
+        'on-primary-container': '#E9D5FF',
+        'secondary': '#38BDF8',
+        'on-secondary': '#082F49',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'background': '#0B101E',
+        'on-background': '#F8FAFC',
+        'surface': '#0B101E',
+        'surface-container-lowest': '#080C17',
+        'surface-container-low': '#11182B',
+        'surface-container': '#161F36',
+        'surface-container-high': '#1D2844',
+        'surface-container-highest': '#253254',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#475569',
+        'outline-variant': '#26334D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm flex items-center justify-between">
+    <h1 class="font-display text-xl font-bold text-on-surface">MBS Accounts</h1>
+    <button id="editModeBtn" type="button" aria-pressed="false" class="min-h-[48px] px-md rounded-full bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface-variant flex items-center gap-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <span id="editModeLabel">Edit Mode: OFF</span>
+    </button>
+  </header>
+
+  <main class="px-md pt-md pb-28 space-y-md max-w-2xl mx-auto">
+    <div id="accountsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-md"></div>
+  </main>
+
+  <!-- Account Detail / Edit Glass Modal -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-md">
+    <div class="w-full max-w-lg bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant rounded-2xl overflow-hidden shadow-2xl max-h-[777px] flex flex-col" data-stitch-vh="max-h-[777px]===max-h-[88vh]">
+      <div class="p-md border-b border-outline-variant flex items-center justify-between">
+        <button id="closeModalBtn" type="button" class="min-h-[48px] px-sm rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg>
+          <span>Back</span>
+        </button>
+        <span id="modalBadge" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container text-xs font-medium">Account Details</span>
+      </div>
+
+      <!-- Detail View -->
+      <div id="detailView" class="p-md overflow-y-auto space-y-md">
+        <div class="flex items-center gap-md">
+          <div id="detailLogo" class="w-12 h-12 rounded-2xl bg-surface-container border border-outline-variant flex items-center justify-center shrink-0"></div>
+          <div class="min-w-0">
+            <h2 id="detailPlatform" class="font-headline text-xl font-bold text-on-surface"></h2>
+            <button id="detailEmailBtn" type="button" class="text-xs font-mono text-primary-bright underline underline-offset-2 truncate text-left"></button>
+          </div>
+        </div>
+
+        <!-- Gmail Linked Accounts Section -->
+        <div id="gmailLinkedWrap" class="hidden bg-surface-container border border-outline-variant rounded-xl p-md space-y-sm">
+          <p class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Channels &amp; Accounts on this Gmail</p>
+          <div id="gmailLinkedIcons" class="flex flex-wrap gap-sm"></div>
+        </div>
+
+        <!-- Visible Credentials with individual Copy buttons -->
+        <div class="space-y-sm">
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-sm flex items-center justify-between gap-sm">
+            <div class="min-w-0">
+              <p class="text-[11px] uppercase tracking-wider text-on-surface-variant">Password</p>
+              <p id="detailPassword" class="text-sm font-mono text-on-surface truncate"></p>
+            </div>
+            <button type="button" data-copy-field="password" class="min-h-[40px] shrink-0 px-md rounded-lg bg-surface-container-high text-xs font-semibold text-on-surface">Copy</button>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-sm flex items-center justify-between gap-sm">
+            <div class="min-w-0">
+              <p class="text-[11px] uppercase tracking-wider text-on-surface-variant">2FA Secret</p>
+              <p id="detail2fa" class="text-sm font-mono text-on-surface truncate"></p>
+            </div>
+            <button type="button" data-copy-field="twofa" class="min-h-[40px] shrink-0 px-md rounded-lg bg-surface-container-high text-xs font-semibold text-on-surface">Copy</button>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-sm flex items-center justify-between gap-sm">
+            <div class="min-w-0">
+              <p class="text-[11px] uppercase tracking-wider text-on-surface-variant">Backup Codes</p>
+              <p id="detailBackup" class="text-sm font-mono text-on-surface truncate"></p>
+            </div>
+            <button type="button" data-copy-field="backup" class="min-h-[40px] shrink-0 px-md rounded-lg bg-surface-container-high text-xs font-semibold text-on-surface">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Form View -->
+      <form id="editFormView" class="hidden p-md overflow-y-auto space-y-md">
+        <div>
+          <label for="editEmail" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Account Email</label>
+          <input id="editEmail" type="email" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        </div>
+        <div>
+          <label for="editPassword" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Password</label>
+          <input id="editPassword" type="text" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        </div>
+        <div>
+          <label for="edit2fa" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">2FA Secret</label>
+          <input id="edit2fa" type="text" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        </div>
+        <div>
+          <label for="editBackup" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Backup Codes</label>
+          <input id="editBackup" type="text" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        </div>
+        <button type="submit" class="w-full min-h-[48px] rounded-xl bg-primary text-on-primary text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Glass Toast -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-surface-container-low/90 backdrop-blur-xl border border-outline-variant rounded-full px-md py-xs shadow-2xl text-xs font-medium text-on-surface whitespace-nowrap"></div>
+
+  <!-- Floating Glass Pill Bottom Bar -->
+  <nav aria-label="Main navigation" class="fixed bottom-md inset-x-md z-40 rounded-full bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant shadow-2xl px-md py-sm grid grid-cols-4 gap-xs">
+    <a href="../home-mobile/HomeMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span class="text-[11px] font-medium">Home</span>
+    </a>
+    <a href="../library-mobile/LibraryMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span class="text-[11px] font-medium">Library</span>
+    </a>
+    <a href="../plugins-mobile/PluginsMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24"></path></svg>
+      <span class="text-[11px] font-medium">Plugins</span>
+    </a>
+    <a href="../accounts-mobile/AccountsMobile.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-primary-bright rounded-full bg-primary-container/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span class="text-[11px] font-semibold">Accounts</span>
+    </a>
+  </nav>
+
+  <script>
+    const logos = {
+      gmail: '<svg class="w-6 h-6 text-danger" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+      youtube: '<svg class="w-6 h-6 text-danger" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+      claude: '<svg class="w-6 h-6 text-primary-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>',
+      muse: '<svg class="w-6 h-6 text-primary-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      elevenlabs: '<svg class="w-6 h-6 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5v14M15 5v14"/></svg>',
+      aistudio: '<svg class="w-6 h-6 text-primary-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/></svg>'
+    };
+
+    const accounts = [
+      { id: 'gmail-main', platform: 'Gmail', logo: 'gmail', email: 'mbs.creator@gmail.com', isGmail: true, starred: true, password: 'MBS#Vault!9921', twofa: 'JBSWY3DPEHPK3PXP', backup: '4829-1920, 7741-0092' },
+      { id: 'yt-cinema', platform: 'YouTube (MBS Cinema)', logo: 'youtube', email: 'mbs.creator@gmail.com', isGmail: false, starred: true, password: 'MBS#Vault!9921', twofa: 'YT99-3821-KLPQ', backup: '1192-4401, 5582-9910' },
+      { id: 'claude-pro', platform: 'Claude', logo: 'claude', email: 'mbs.creator@gmail.com', isGmail: false, starred: true, password: 'Claude$Pro2026!', twofa: 'CLD8-2219-MBSX', backup: '9012-3314, 6612-8812' },
+      { id: 'muse-ai', platform: 'Muse AI', logo: 'muse', email: 'mbs.creator@gmail.com', isGmail: false, starred: false, password: 'Muse#Edit774', twofa: 'MUS2-8812-VLT9', backup: '3301-9912' },
+      { id: 'elevenlabs', platform: 'ElevenLabs', logo: 'elevenlabs', email: 'mbs.studio@gmail.com', isGmail: false, starred: false, password: 'Voice$Studio88', twofa: 'ELV1-4490-QWER', backup: '7712-4491' },
+      { id: 'ai-studio', platform: 'Google AI Studio', logo: 'aistudio', email: 'mbs.studio@gmail.com', isGmail: false, starred: false, password: 'AIStudio#2026', twofa: 'AIS9-1120-ZZXC', backup: '5519-2201' }
+    ];
+
+    let editMode = false;
+    let activeAccountId = null;
+    const grid = document.getElementById('accountsGrid');
+    const modal = document.getElementById('accountModal');
+    const detailView = document.getElementById('detailView');
+    const editFormView = document.getElementById('editFormView');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function render() {
+      const sorted = [...accounts].sort((a, b) => Number(b.starred) - Number(a.starred));
+      grid.innerHTML = sorted.map(acc => `
+        <article tabindex="0" data-acc-id="${acc.id}" class="acc-card bg-surface-container border border-outline-variant rounded-2xl p-md flex items-center gap-md hover:border-primary/50 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-12 h-12 rounded-2xl bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+            ${logos[acc.logo]}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h2 class="font-semibold text-base text-on-surface truncate">${acc.platform}</h2>
+            <button type="button" data-gmail-link="${acc.email}" class="text-xs font-mono text-primary-bright hover:underline truncate block max-w-full text-left">${acc.email}</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openAccount(id) {
+      activeAccountId = id;
+      const acc = accounts.find(a => a.id === id);
+      if (!acc) return;
+
+      if (editMode) {
+        document.getElementById('modalBadge').textContent = `Edit ${acc.platform}`;
+        detailView.classList.add('hidden');
+        editFormView.classList.remove('hidden');
+        document.getElementById('editEmail').value = acc.email;
+        document.getElementById('editPassword').value = acc.password;
+        document.getElementById('edit2fa').value = acc.twofa;
+        document.getElementById('editBackup').value = acc.backup;
+      } else {
+        document.getElementById('modalBadge').textContent = 'Account Details';
+        editFormView.classList.add('hidden');
+        detailView.classList.remove('hidden');
+        document.getElementById('detailLogo').innerHTML = logos[acc.logo];
+        document.getElementById('detailPlatform').textContent = acc.platform;
+        document.getElementById('detailEmailBtn').textContent = acc.email;
+        document.getElementById('detailEmailBtn').onclick = () => {
+          const gmailAcc = accounts.find(a => a.isGmail && a.email === acc.email);
+          if (gmailAcc) openAccount(gmailAcc.id);
+        };
+        document.getElementById('detailPassword').textContent = acc.password;
+        document.getElementById('detail2fa').textContent = acc.twofa;
+        document.getElementById('detailBackup').textContent = acc.backup;
+
+        const linkedWrap = document.getElementById('gmailLinkedWrap');
+        const linkedIcons = document.getElementById('gmailLinkedIcons');
+        if (acc.isGmail) {
+          const linked = accounts.filter(a => !a.isGmail && a.email === acc.email);
+          linkedWrap.classList.remove('hidden');
+          linkedIcons.innerHTML = linked.map(l => `
+            <button type="button" data-jump-acc="${l.id}" aria-label="Open ${l.platform}" class="min-w-[48px] min-h-[48px] px-sm rounded-xl bg-surface-container-high border border-outline-variant flex items-center gap-xs text-xs font-medium text-on-surface">
+              ${logos[l.logo]}
+              <span>${l.platform}</span>
+            </button>
+          `).join('');
+        } else {
+          linkedWrap.classList.add('hidden');
+        }
+      }
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('editModeBtn').addEventListener('click', () => {
+      editMode = !editMode;
+      const btn = document.getElementById('editModeBtn');
+      btn.setAttribute('aria-pressed', String(editMode));
+      btn.className = editMode
+        ? 'min-h-[48px] px-md rounded-full bg-primary text-on-primary text-xs font-semibold flex items-center gap-xs transition-colors'
+        : 'min-h-[48px] px-md rounded-full bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface-variant flex items-center gap-xs transition-colors';
+      document.getElementById('editModeLabel').textContent = editMode ? 'Edit Mode: ON' : 'Edit Mode: OFF';
+    });
+
+    grid.addEventListener('click', (e) => {
+      const gmailBtn = e.target.closest('[data-gmail-link]');
+      if (gmailBtn) {
+        e.stopPropagation();
+        const gmailAcc = accounts.find(a => a.isGmail && a.email === gmailBtn.dataset.gmailLink);
+        if (gmailAcc) openAccount(gmailAcc.id);
+        else showToast('Opening Gmail account');
+        return;
+      }
+      const card = e.target.closest('.acc-card');
+      if (card) openAccount(card.dataset.accId);
+    });
+
+    detailView.addEventListener('click', (e) => {
+      const jump = e.target.closest('[data-jump-acc]');
+      if (jump) { openAccount(jump.dataset.jumpAcc); return; }
+      const copyBtn = e.target.closest('[data-copy-field]');
+      if (copyBtn) showToast('Copied');
+    });
+
+    editFormView.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const acc = accounts.find(a => a.id === activeAccountId);
+      acc.email = document.getElementById('editEmail').value.trim();
+      acc.password = document.getElementById('editPassword').value.trim();
+      acc.twofa = document.getElementById('edit2fa').value.trim();
+      acc.backup = document.getElementById('editBackup').value.trim();
+      modal.classList.add('hidden');
+      showToast('Saved');
+      render();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    render();
+  </script>
+
+
+</body></html>

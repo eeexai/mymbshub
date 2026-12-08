@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBS Hub — Add / Edit Item</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-bright': '#A78BFA',
+        'on-primary-bright': '#1E0A45',
+        'primary-container': '#2A1B52',
+        'on-primary-container': '#E9D5FF',
+        'secondary': '#38BDF8',
+        'on-secondary': '#082F49',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'background': '#0B101E',
+        'on-background': '#F8FAFC',
+        'surface': '#0B101E',
+        'surface-container-lowest': '#080C17',
+        'surface-container-low': '#11182B',
+        'surface-container': '#161F36',
+        'surface-container-high': '#1D2844',
+        'surface-container-highest': '#253254',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#475569',
+        'outline-variant': '#26334D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Sticky Glass Header with Back Button -->
+  <header class="sticky top-0 z-30 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm flex items-center justify-between">
+    <a href="../library-mobile/LibraryMobile.html" class="min-h-[48px] px-sm rounded-xl text-sm font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      <span>Back</span>
+    </a>
+    <h1 class="font-display text-lg font-bold text-on-surface">Add / Edit Item</h1>
+    <span class="w-12" aria-hidden="true"></span>
+  </header>
+
+  <main class="px-md pt-md pb-28 max-w-2xl mx-auto">
+    <form id="itemForm" class="bg-surface-container border border-outline-variant rounded-2xl p-md space-y-md">
+      <!-- 1. Big Type Tiles -->
+      <div>
+        <p class="text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Choose Type</p>
+        <div id="mTypeTiles" class="grid grid-cols-3 gap-xs">
+          <button type="button" data-mtype="Prompt" class="m-type-tile min-h-[48px] rounded-xl bg-primary text-on-primary text-xs font-semibold">Prompt</button>
+          <button type="button" data-mtype="Link" class="m-type-tile min-h-[48px] rounded-xl bg-surface-container-low border border-outline-variant text-xs font-medium text-on-surface-variant">Link</button>
+          <button type="button" data-mtype="File" class="m-type-tile min-h-[48px] rounded-xl bg-surface-container-low border border-outline-variant text-xs font-medium text-on-surface-variant">File</button>
+          <button type="button" data-mtype="Skill" class="m-type-tile min-h-[48px] rounded-xl bg-surface-container-low border border-outline-variant text-xs font-medium text-on-surface-variant">Skill</button>
+          <button type="button" data-mtype="Note" class="m-type-tile min-h-[48px] rounded-xl bg-surface-container-low border border-outline-variant text-xs font-medium text-on-surface-variant">Note</button>
+          <button type="button" data-mtype="Account" class="m-type-tile min-h-[48px] rounded-xl bg-surface-container-low border border-outline-variant text-xs font-medium text-on-surface-variant">Account</button>
+        </div>
+      </div>
+
+      <!-- 2. Only Title is required -->
+      <div>
+        <label for="itemTitle" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Title *</label>
+        <input id="itemTitle" type="text" placeholder="e.g. Cinematic Lighting Rig" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container-low border border-outline-variant text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright" required>
+      </div>
+
+      <!-- 3. Type-Specific Primary Field -->
+      <div id="mfield-prompt" class="m-type-field">
+        <label for="mPromptText" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Prompt Text</label>
+        <textarea id="mPromptText" rows="3" placeholder="Paste your prompt..." class="w-full p-md rounded-xl bg-surface-container-low border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright"></textarea>
+      </div>
+      <div id="mfield-link" class="m-type-field hidden">
+        <label for="itemLink" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">URL</label>
+        <input id="itemLink" type="url" placeholder="https://..." class="w-full min-h-[48px] px-md rounded-xl bg-surface-container-low border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+      </div>
+      <div id="mfield-file" class="m-type-field hidden">
+        <label for="mFileUrl" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Download Link</label>
+        <input id="mFileUrl" type="url" placeholder="https://.../file.zip" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container-low border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+      </div>
+      <div id="mfield-skill" class="m-type-field hidden space-y-sm">
+        <div>
+          <label for="mSkillZip" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Plugin ZIP Link</label>
+          <input id="mSkillZip" type="url" placeholder="https://.../skill.zip" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container-low border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        </div>
+        <div>
+          <label for="mSkillSteps" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Steps</label>
+          <textarea id="mSkillSteps" rows="3" placeholder="Step 1: ..." class="w-full p-md rounded-xl bg-surface-container-low border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright"></textarea>
+        </div>
+      </div>
+      <div id="mfield-note" class="m-type-field hidden">
+        <label for="mNoteBody" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Note</label>
+        <textarea id="mNoteBody" rows="4" placeholder="Write your note..." class="w-full p-md rounded-xl bg-surface-container-low border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright"></textarea>
+      </div>
+      <div id="mfield-account" class="m-type-field hidden space-y-sm">
+        <div>
+          <label for="mAccEmail" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Email</label>
+          <input id="mAccEmail" type="email" placeholder="mbs.creator@gmail.com" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container-low border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        </div>
+        <div>
+          <label for="mAccPwd" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Password</label>
+          <input id="mAccPwd" type="text" placeholder="Password" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container-low border border-outline-variant text-sm font-mono text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        </div>
+      </div>
+
+      <!-- 4. More options -->
+      <details class="bg-surface-container-low border border-outline-variant rounded-xl p-sm">
+        <summary class="cursor-pointer text-xs font-semibold text-primary-bright select-none py-xs">More options</summary>
+        <div class="pt-sm space-y-sm">
+          <div>
+            <label for="itemSection" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Section</label>
+            <select id="itemSection" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Prompts</option><option>Skills</option><option>Files</option><option>Links</option><option>Videos</option>
+            </select>
+          </div>
+          <div>
+            <label for="itemTags" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Tags</label>
+            <input id="itemTags" type="text" placeholder="lighting, hooks, documentary" class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="itemDesc" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Description</label>
+            <textarea id="itemDesc" rows="2" placeholder="Optional description..." class="w-full p-sm rounded-xl bg-surface-container border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+          <label class="min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant flex items-center justify-between gap-sm cursor-pointer">
+            <span class="text-xs font-label uppercase tracking-wider text-on-surface">Pin to Home</span>
+            <input id="itemPin" type="checkbox" class="w-5 h-5 rounded border-outline-variant bg-surface-container-low text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+      </details>
+
+      <div class="grid grid-cols-2 gap-sm pt-xs">
+        <a href="../library-mobile/LibraryMobile.html" class="min-h-[48px] rounded-xl bg-surface-container-high border border-outline-variant text-xs font-semibold text-on-surface flex items-center justify-center">Cancel</a>
+        <button type="submit" class="min-h-[48px] rounded-xl bg-primary hover:bg-primary-bright text-on-primary text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">Save Item</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Bottom Glass Toast -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-surface-container-low/90 backdrop-blur-xl border border-outline-variant rounded-full px-md py-xs shadow-2xl text-xs font-medium text-on-surface whitespace-nowrap"></div>
+
+  <!-- Floating Glass Pill Bottom Bar -->
+  <nav aria-label="Main navigation" class="fixed bottom-md inset-x-md z-40 rounded-full bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant shadow-2xl px-md py-sm grid grid-cols-4 gap-xs">
+    <a href="../home-mobile/HomeMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span class="text-[11px] font-medium">Home</span>
+    </a>
+    <a href="../library-mobile/LibraryMobile.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-primary-bright rounded-full bg-primary-container/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span class="text-[11px] font-semibold">Library</span>
+    </a>
+    <a href="../plugins-mobile/PluginsMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24"></path></svg>
+      <span class="text-[11px] font-medium">Plugins</span>
+    </a>
+    <a href="../accounts-mobile/AccountsMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span class="text-[11px] font-medium">Accounts</span>
+    </a>
+  </nav>
+
+  <script>
+    const form = document.getElementById('itemForm');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    document.getElementById('mTypeTiles').addEventListener('click', (e) => {
+      const tile = e.target.closest('.m-type-tile');
+      if (!tile) return;
+      document.querySelectorAll('.m-type-tile').forEach(b => {
+        b.className = 'm-type-tile min-h-[48px] rounded-xl bg-surface-container-low border border-outline-variant text-xs font-medium text-on-surface-variant';
+      });
+      tile.className = 'm-type-tile min-h-[48px] rounded-xl bg-primary text-on-primary text-xs font-semibold';
+      const target = 'mfield-' + tile.dataset.mtype.toLowerCase();
+      document.querySelectorAll('.m-type-field').forEach(f => {
+        f.classList.toggle('hidden', f.id !== target);
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!document.getElementById('itemTitle').value.trim()) {
+        showToast('Enter a title first');
+        return;
+      }
+      showToast('Saved');
+    });
+  </script>
+
+
+</body></html>

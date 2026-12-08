@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBS Hub — Content Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-bright': '#A78BFA',
+        'on-primary-bright': '#1E0A45',
+        'primary-container': '#2A1B52',
+        'on-primary-container': '#E9D5FF',
+        'secondary': '#38BDF8',
+        'on-secondary': '#082F49',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'background': '#0B101E',
+        'on-background': '#F8FAFC',
+        'surface': '#0B101E',
+        'surface-container-lowest': '#080C17',
+        'surface-container-low': '#11182B',
+        'surface-container': '#161F36',
+        'surface-container-high': '#1D2844',
+        'surface-container-highest': '#253254',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#475569',
+        'outline-variant': '#26334D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm flex items-center justify-between gap-sm">
+    <h1 class="font-display text-xl font-bold text-on-surface">Content Library</h1>
+    <div class="flex items-center gap-xs">
+      <button id="editModeBtn" type="button" aria-pressed="false" class="min-h-[48px] px-md rounded-full bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface-variant flex items-center gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span id="editModeLabel">Edit</span>
+      </button>
+      <a href="../item-form-mobile/ItemFormMobile.html" class="min-h-[48px] px-md rounded-full bg-primary hover:bg-primary-bright text-on-primary text-xs font-semibold flex items-center gap-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        <span>Add</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Sticky Glass Search & Sort -->
+  <div class="sticky top-16 z-20 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant px-md py-sm space-y-sm">
+    <div class="relative flex items-center">
+      <svg class="w-4 h-4 text-on-surface-variant absolute left-md pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input id="searchInput" type="search" placeholder="Search titles, tags, descriptions..." aria-label="Search library" class="w-full min-h-[48px] pl-10 pr-10 rounded-xl bg-surface-container border border-outline-variant text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+      <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-sm w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between gap-sm">
+      <p id="resultsCount" class="text-xs font-mono text-on-surface-variant">6 results</p>
+      <label class="sr-only" for="sortSelect">Sort items</label>
+      <select id="sortSelect" class="min-h-[40px] px-sm rounded-xl bg-surface-container border border-outline-variant text-xs font-medium text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+        <option value="newest">Sort: Newest</option>
+        <option value="az">Sort: A–Z</option>
+        <option value="opened">Sort: Recently Opened</option>
+      </select>
+    </div>
+  </div>
+
+  <main class="px-md pt-md pb-28 space-y-md max-w-2xl mx-auto">
+    <!-- Scrollable Flexible Section Chips + New Section -->
+    <div id="chipRow" class="flex items-center gap-xs overflow-x-auto pb-xs -mx-md px-md" role="tablist" aria-label="Library sections"></div>
+
+    <!-- Matte Cards Grid -->
+    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-md"></div>
+
+    <!-- Empty Section / No Results State -->
+    <div id="emptyState" class="hidden bg-surface-container border border-outline-variant rounded-2xl p-xl text-center space-y-sm">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+      </div>
+      <h2 id="emptyTitle" class="font-headline text-lg font-bold text-on-surface">Nothing here yet</h2>
+      <p id="emptyDesc" class="text-xs text-on-surface-variant">Stock this section with your first item.</p>
+      <button id="emptyActionBtn" type="button" class="min-h-[48px] px-lg rounded-xl bg-primary text-on-primary text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">Add Item</button>
+    </div>
+  </main>
+
+  <!-- Generic Item Detail Glass Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-md">
+    <div class="w-full max-w-lg bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant rounded-2xl overflow-hidden shadow-2xl max-h-[777px] flex flex-col" data-stitch-vh="max-h-[777px]===max-h-[88vh]">
+      <div class="p-md border-b border-outline-variant flex items-center justify-between">
+        <button id="closeDetailBtn" type="button" class="min-h-[48px] px-sm rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg>
+          <span>Back</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <button id="modalShareBtn" type="button" onclick="showToast(&#39;Item link copied&#39;)" class="min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface">Share</button>
+          <button id="deleteTriggerBtn" type="button" class="min-h-[48px] px-md rounded-xl bg-danger/15 text-danger text-xs font-semibold hover:bg-danger hover:text-on-danger transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">Delete</button>
+        </div>
+      </div>
+      <div class="p-md overflow-y-auto space-y-md">
+        <img id="modalImg" src="https://lh3.googleusercontent.com/aida/ALJJyrBQGows4v3PNSWCCjkNV6A-lBlXMcT1LsoRN_7Q_n-GkSVMjCHHtZdMRU43Fel40rwMjJE3u3YMKSfmCFyEsaYx18R9gaDlCF6HYnPPQH5qhGtKw0x1dsuHFMrvhWWh7VLm0XsdLxS0khm7qKpgY8JOJyT5mlElNCC9fqpG9H7TBey9ul5T8SMrP7siI5iOSuPHyGf6Ew5wLDrYMF6jrj4pGMLf-ydRdkdsy5KcKfjyPPgGJ0YQOW46OLTZ9A" alt class="aspect-video w-full object-cover rounded-xl">
+        <div>
+          <div class="flex items-center gap-xs mb-xs">
+            <span id="modalSection" class="px-sm py-0.5 rounded-full bg-primary-container text-on-primary-container text-[11px] font-medium"></span>
+            <span id="modalType" class="px-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-medium"></span>
+          </div>
+          <h2 id="modalTitle" class="font-headline text-xl font-bold text-on-surface"></h2>
+          <p class="text-xs font-mono text-on-surface-variant mt-xs">Last opened: Dec 7, 2026</p>
+          <p id="modalDesc" class="text-sm text-on-surface-variant mt-xs leading-relaxed"></p>
+        </div>
+        <!-- Link Row -->
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-sm flex items-center justify-between gap-sm">
+          <div class="min-w-0">
+            <p class="text-[11px] uppercase tracking-wider text-on-surface-variant">Saved Link</p>
+            <p id="modalLinkText" class="text-xs font-mono text-primary-bright truncate"></p>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <button id="copyPromptBtn" type="button" class="min-h-[40px] px-sm rounded-lg bg-surface-container-high text-xs font-semibold text-on-surface">Copy</button>
+            <button id="modalOpenLinkBtn" type="button" class="min-h-[40px] px-sm rounded-lg bg-primary text-on-primary text-xs font-semibold">Open Link</button>
+          </div>
+        </div>
+        <!-- File Row -->
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-sm flex items-center justify-between gap-sm">
+          <div class="min-w-0">
+            <p class="text-[11px] uppercase tracking-wider text-on-surface-variant">Attached File</p>
+            <p id="modalFileText" class="text-xs font-mono text-on-surface truncate"></p>
+          </div>
+          <button id="modalDownloadBtn" type="button" class="min-h-[40px] shrink-0 px-md rounded-lg bg-danger text-on-danger text-xs font-semibold">Download</button>
+        </div>
+        <!-- Reference Row -->
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-sm flex items-center justify-between gap-sm">
+          <div class="min-w-0">
+            <p class="text-[11px] uppercase tracking-wider text-on-surface-variant">Reference</p>
+            <p id="modalRefText" class="text-xs font-semibold text-on-surface truncate">MBS Creator Vault</p>
+          </div>
+          <button type="button" onclick="showToast(&#39;Copied&#39;)" class="min-h-[40px] shrink-0 px-md rounded-lg bg-surface-container-high text-xs font-semibold text-on-surface">Copy</button>
+        </div>
+        <!-- Notes Area -->
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-sm space-y-xs">
+          <label for="modalNotes" class="block text-[11px] uppercase tracking-wider text-on-surface-variant">Notes</label>
+          <textarea id="modalNotes" rows="3" class="w-full p-sm rounded-lg bg-surface-container-low border border-outline-variant text-xs text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Section Glass Modal -->
+  <div id="newSectionModal" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-center justify-center p-md">
+    <form id="newSectionForm" class="w-full max-w-sm bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant rounded-2xl p-lg shadow-2xl space-y-md">
+      <h2 class="font-headline text-lg font-bold text-on-surface">New Section</h2>
+      <div>
+        <label for="newSecName" class="block text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Section Name</label>
+        <input id="newSecName" type="text" placeholder="e.g. Sound FX, Scripts" required class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+      </div>
+      <div>
+        <p class="text-xs font-label uppercase tracking-wider text-on-surface-variant mb-xs">Choose Icon</p>
+        <div id="mobileIconPicker" class="grid grid-cols-4 gap-xs">
+          <button type="button" data-icon="folder" class="m-icon-opt min-h-[44px] rounded-xl bg-primary text-on-primary text-xs font-semibold">Folder</button>
+          <button type="button" data-icon="sparkles" class="m-icon-opt min-h-[44px] rounded-xl bg-surface-container border border-outline-variant text-xs text-on-surface-variant">Prompt</button>
+          <button type="button" data-icon="link" class="m-icon-opt min-h-[44px] rounded-xl bg-surface-container border border-outline-variant text-xs text-on-surface-variant">Link</button>
+          <button type="button" data-icon="video" class="m-icon-opt min-h-[44px] rounded-xl bg-surface-container border border-outline-variant text-xs text-on-surface-variant">Video</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-sm">
+        <button id="cancelNewSecBtn" type="button" class="min-h-[48px] rounded-xl bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface">Cancel</button>
+        <button type="submit" class="min-h-[48px] rounded-xl bg-primary text-on-primary text-xs font-semibold">Create</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Rename Section Glass Modal -->
+  <div id="renameSectionModal" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-center justify-center p-md">
+    <form id="renameSectionForm" class="w-full max-w-xs bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant rounded-2xl p-lg shadow-2xl space-y-md">
+      <h2 class="font-headline text-lg font-bold text-on-surface">Rename Section</h2>
+      <div>
+        <label for="renSecInput" class="sr-only">New section name</label>
+        <input id="renSecInput" type="text" required class="w-full min-h-[48px] px-md rounded-xl bg-surface-container border border-outline-variant text-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-bright">
+      </div>
+      <div class="grid grid-cols-2 gap-sm">
+        <button id="cancelRenSecBtn" type="button" class="min-h-[48px] rounded-xl bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface">Cancel</button>
+        <button type="submit" class="min-h-[48px] rounded-xl bg-primary text-on-primary text-xs font-semibold">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Delete Confirmation Glass Dialog -->
+  <div id="deleteDialog" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-center justify-center p-md">
+    <div class="w-full max-w-xs bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant rounded-2xl p-lg shadow-2xl space-y-md text-center">
+      <h3 class="font-headline text-lg font-bold text-on-surface">Delete this item?</h3>
+      <p class="text-xs text-on-surface-variant">This action removes the item from your private vault.</p>
+      <div class="grid grid-cols-2 gap-sm">
+        <button id="cancelDeleteBtn" type="button" class="min-h-[48px] rounded-xl bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface">Cancel</button>
+        <button id="confirmDeleteBtn" type="button" class="min-h-[48px] rounded-xl bg-danger text-on-danger text-xs font-semibold">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Glass Toast -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-surface-container-low/90 backdrop-blur-xl border border-outline-variant rounded-full px-md py-xs shadow-2xl text-xs font-medium text-on-surface whitespace-nowrap"></div>
+
+  <!-- Floating Glass Pill Bottom Bar -->
+  <nav aria-label="Main navigation" class="fixed bottom-md inset-x-md z-40 rounded-full bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant shadow-2xl px-md py-sm grid grid-cols-4 gap-xs">
+    <a href="../home-mobile/HomeMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span class="text-[11px] font-medium">Home</span>
+    </a>
+    <a href="../library-mobile/LibraryMobile.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-primary-bright rounded-full bg-primary-container/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span class="text-[11px] font-semibold">Library</span>
+    </a>
+    <a href="../plugins-mobile/PluginsMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24"></path></svg>
+      <span class="text-[11px] font-medium">Plugins</span>
+    </a>
+    <a href="../accounts-mobile/AccountsMobile.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span class="text-[11px] font-medium">Accounts</span>
+    </a>
+  </nav>
+
+  <script data-stitch-original-script="d44b6dbd5359bcab===../../images/thumb_cinematic_ai.jpg|||be829d9bc8bcfffd===../../images/thumb_claude_skill.jpg|||6bde99d8730db5ec===../../images/thumb_face_consistency.jpg|||0701c74a1068edf4===../../images/thumb_voice_clone.jpg|||4b12c036cc899406===../../images/thumb_muse_plugin.jpg|||66bd8c8cb67fb3ea===../../images/thumb_story_engine.jpg">
+    let items = [
+      { id: 1, title: 'Cinematic Lighting Rig', section: 'Prompts', type: 'Prompt', desc: 'Anamorphic violet-blue rim lighting prompt for dramatic creator thumbnails.', tags: 'lighting midjourney', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBQGows4v3PNSWCCjkNV6A-lBlXMcT1LsoRN_7Q_n-GkSVMjCHHtZdMRU43Fel40rwMjJE3u3YMKSfmCFyEsaYx18R9gaDlCF6HYnPPQH5qhGtKw0x1dsuHFMrvhWWh7VLm0XsdLxS0khm7qKpgY8JOJyT5mlElNCC9fqpG9H7TBey9ul5T8SMrP7siI5iOSuPHyGf6Ew5wLDrYMF6jrj4pGMLf-ydRdkdsy5KcKfjyPPgGJ0YQOW46OLTZ9A', link: 'https://youtube.com/@MBSStudio', file: '', starred: true, order: 1, opened: 2 },
+      { id: 2, title: 'Claude Retention Hook', section: 'Skills', type: 'Skill', desc: 'Generates 3-second pattern-interrupt video intros tuned for high AVD.', tags: 'claude hook', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAzBPiEUsAxEo_jEyr9qXbF_SRfjw2up4S3WK4LJHY2PjS0chp9rMciK8_boevShQ53vhK1-OnDsT5jK8U644oaJj1W-Ju2rsCyxSD4hhVO19b-X012Z1QO_EeSzkL5ap52in-ZnBDjg5Gb89mfjkHd8fD9352wr5LDoITWMb34T3Q0N9iXRIVs6pHnwKOtiXrRhWjG4SPK8WmSlil9yhKxWdQxILA-I_nOUhWJ-9J52KEwuYobDUmEzmVueYo', link: '', file: 'retention_hook.zip', starred: true, order: 2, opened: 1 },
+      { id: 3, title: 'Face Lock Seed Pack', section: 'Files', type: 'File', desc: 'Consistent character reference weights and seed presets.', tags: 'face seed', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCAGIOZZWn9NCJKxjcwqCxKM6Z6OrsU2tgloiOWnO3-gaXiJvwfhcEOKZzOBQ_27YqtZkADoaHg5-Uj3flQ5iOw4qtEWtH5v0yQUq512bbHC6v0lqIhx0QRcovCV61SIP8JJMs0eOOobY134VxOkympV6qCg4UfRZs7qlU_CHMOCTp9r7whwjWXgCk6W7b2tFC-urDtAm0zY0pgZ8yYc3i1HKC-9X_oO6RYnwU0l_uxZoRp8kI4JOXQyvTVYafo240', link: '', file: 'face_lock_pack.zip', starred: false, order: 3, opened: 5 },
+      { id: 4, title: 'Story Engine v3', section: 'Links', type: 'Link', desc: 'Three-act pacing board for 12-minute documentary essays.', tags: 'story pacing', img: '', link: 'https://notion.so/mbs-story-engine', file: '', starred: false, order: 4, opened: 4 },
+      { id: 5, title: 'Voice Clone Preset', section: 'Prompts', type: 'Prompt', desc: 'Warm studio narrator voice profile with de-esser settings.', tags: 'voice audio', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCDBopJzzo1vCgjMUT9a_FIvgtQKCzz5Zzzj2No48wEtCNUzAfluKwnnr0mcXCwgTln1BfdoSg4wK1UsX3D-N0cHjy4rbURHmgwn29CVIBry89TCGvPu6fkKdoK28rt2HqQ-3GWPhQ6_TxyXRsoS652Rg0EfD69W7kOUb_6eBFH8Lk2be1fyiXH4rDJYa6i77Z4NBRp2sJyko-FP6CFkmvWTrwVol6o4o9mHcYzA4qj4DXWn9_SqzOdEbBc8w', link: '', file: '', starred: false, order: 5, opened: 3 },
+      { id: 6, title: 'Muse Auto-Cut LUTs', section: 'Files', type: 'File', desc: 'Matte navy and neon violet color grading pack.', tags: 'lut muse', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCqzbkrJ65QJjeDXK85YxBBGhVi3GPfdbXfbQxC7WjwUb3Ppn-A_HpUICa_PS6FAWon9Xe2R2ky5Qi0IQr4FiFE03iSc2BCjMDDnLT2FUQqQr5XDMNkX0mYygW-bfY06jGD3YZYvO9aGn8JsTVPuJ_pKiHgyG5O1LSEBFibiAvh21r11YA64TvEsHPbEpypgnba2MuYBWxk-amwkyFfYY7PAg6I9h4QFnJ2H64U4PmB9e-2w1Npd6hi0qdUNA', link: '', file: 'autocut_luts.zip', starred: false, order: 6, opened: 6 }
+    ];
+
+    let activeSection = 'All';
+    let selectedItemId = null;
+    const grid = document.getElementById('cardsGrid');
+    let sections = [
+      { name: 'Prompts', icon: 'sparkles' },
+      { name: 'Skills', icon: 'folder' },
+      { name: 'Files', icon: 'folder' },
+      { name: 'Links', icon: 'link' },
+      { name: 'Videos', icon: 'video' }
+    ];
+    let editMode = false;
+    let selectedMobileIcon = 'folder';
+    let renameTargetSection = null;
+    let draggedSectionIdx = null;
+
+    const chipRow = document.getElementById('chipRow');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resultsCount = document.getElementById('resultsCount');
+    const sortSelect = document.getElementById('sortSelect');
+    const emptyState = document.getElementById('emptyState');
+    const emptyTitle = document.getElementById('emptyTitle');
+    const emptyDesc = document.getElementById('emptyDesc');
+    const emptyActionBtn = document.getElementById('emptyActionBtn');
+    const toast = document.getElementById('toast');
+    const detailModal = document.getElementById('detailModal');
+    const deleteDialog = document.getElementById('deleteDialog');
+    const newSectionModal = document.getElementById('newSectionModal');
+    const renameSectionModal = document.getElementById('renameSectionModal');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function renderChips() {
+      const allActive = activeSection === 'All';
+      let html = `<button type="button" data-filter="All" class="chip-btn min-h-[40px] shrink-0 px-md rounded-full text-xs font-semibold ${allActive ? 'bg-primary text-on-primary' : 'bg-surface-container border border-outline-variant text-on-surface-variant'}">All</button>`;
+      html += sections.map((sec, idx) => {
+        const active = activeSection === sec.name;
+        return `
+          <div data-sec-idx="${idx}" draggable="${editMode}" class="sec-chip min-h-[40px] shrink-0 flex items-center gap-xs px-md rounded-full border ${active ? 'bg-primary border-primary text-on-primary' : 'bg-surface-container border-outline-variant text-on-surface-variant'}">
+            ${editMode ? '<span class="text-xs opacity-75 cursor-grab" aria-hidden="true">⋮⋮</span>' : ''}
+            <button type="button" data-filter="${sec.name}" class="chip-btn text-xs ${active ? 'font-semibold text-on-primary' : 'font-medium text-on-surface-variant'}">${sec.name}</button>
+            ${editMode ? `<button type="button" data-ren-sec="${sec.name}" aria-label="Rename ${sec.name}" class="text-[11px] underline ml-xs">Edit</button><button type="button" data-del-sec="${sec.name}" aria-label="Delete ${sec.name}" class="text-xs font-bold ml-xs">×</button>` : ''}
+          </div>
+        `;
+      }).join('');
+      html += `<button type="button" id="openNewSecBtn" class="min-h-[40px] shrink-0 px-md rounded-full bg-primary-container text-on-primary-container border border-primary/40 text-xs font-semibold">+ New Section</button>`;
+      chipRow.innerHTML = html;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('hidden', q.length === 0);
+
+      let filtered = items.filter(it => {
+        const matchSection = activeSection === 'All' || it.section === activeSection;
+        const matchQuery = !q || it.title.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q) || it.tags.toLowerCase().includes(q);
+        return matchSection && matchQuery;
+      });
+
+      const sortVal = sortSelect.value;
+      if (sortVal === 'az') filtered.sort((a, b) => a.title.localeCompare(b.title));
+      else if (sortVal === 'opened') filtered.sort((a, b) => a.opened - b.opened);
+      else filtered.sort((a, b) => a.order - b.order);
+
+      resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        if (q) {
+          emptyTitle.textContent = 'No results found';
+          emptyDesc.textContent = 'Try another keyword or clear your search.';
+          emptyActionBtn.textContent = 'Clear search';
+          emptyActionBtn.onclick = () => { searchInput.value = ''; render(); };
+        } else {
+          emptyTitle.textContent = 'Nothing here yet';
+          emptyDesc.textContent = 'Stock this section with your first item.';
+          emptyActionBtn.textContent = 'Add Item';
+          emptyActionBtn.onclick = () => { window.location.href = '../item-form-mobile/ItemFormMobile.html'; };
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(it => {
+        const tagChips = it.tags.split(' ').slice(0, 2).map(t => `<button type="button" data-tag-filter="${t}" class="px-sm py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-[11px] text-primary-bright">#${t}</button>`).join('');
+        const cover = it.img
+          ? `<img src="${it.img}" alt="${it.title}" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full bg-gradient-to-br from-primary-container via-surface-container-high to-surface-container flex items-center justify-center text-primary-bright"><svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>`;
+        let actionBtn = `<button type="button" data-action="link" data-id="${it.id}" class="w-full min-h-[48px] rounded-xl bg-primary text-on-primary text-xs font-semibold">Open Link</button>`;
+        if (it.type === 'Prompt') actionBtn = `<button type="button" data-action="copy" data-id="${it.id}" class="w-full min-h-[48px] rounded-xl bg-primary text-on-primary text-xs font-semibold">Copy</button>`;
+        else if (it.type === 'Skill') actionBtn = `<button type="button" data-action="zip" data-id="${it.id}" class="w-full min-h-[48px] rounded-xl bg-danger text-on-danger text-xs font-semibold">Download ZIP</button>`;
+        else if (it.type === 'File') actionBtn = `<button type="button" data-action="file" data-id="${it.id}" class="w-full min-h-[48px] rounded-xl bg-surface-container-high border border-outline-variant text-on-surface text-xs font-semibold">Download</button>`;
+
+        return `
+        <article tabindex="0" data-id="${it.id}" class="library-card relative bg-surface-container border border-outline-variant rounded-2xl overflow-hidden flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="relative aspect-video bg-surface-container-low">
+            ${cover}
+            <button type="button" data-star="${it.id}" aria-label="Favorite" class="absolute top-xs left-xs w-9 h-9 rounded-full bg-surface-container-low/90 border border-outline-variant flex items-center justify-center ${it.starred ? 'text-primary-bright' : 'text-on-surface-variant'}">
+              <svg class="w-4 h-4 ${it.starred ? 'fill-current' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </button>
+            <div class="absolute top-xs right-xs z-20">
+              <button type="button" data-menu-btn="${it.id}" aria-label="Item menu" class="w-9 h-9 rounded-full bg-surface-container-low/90 border border-outline-variant text-on-surface flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+              </button>
+              <div id="mmenu-${it.id}" class="m-card-menu hidden absolute right-0 mt-xs w-36 bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant rounded-xl shadow-2xl p-xs flex flex-col gap-xs">
+                <button type="button" data-pin-id="${it.id}" class="w-full text-left px-sm py-xs rounded-lg text-xs text-on-surface">Pin to Home</button>
+                <button type="button" data-dup-id="${it.id}" class="w-full text-left px-sm py-xs rounded-lg text-xs text-on-surface">Duplicate</button>
+                <button type="button" data-del-id="${it.id}" class="w-full text-left px-sm py-xs rounded-lg text-xs text-danger">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="p-md flex-1 flex flex-col justify-between gap-sm">
+            <div>
+              <div class="flex flex-wrap items-center gap-xs mb-xs">
+                <span class="px-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-medium">${it.type}</span>
+                ${tagChips}
+              </div>
+              <h2 class="font-semibold text-base text-on-surface leading-snug">${it.title}</h2>
+            </div>
+            <div class="pt-xs">${actionBtn}</div>
+          </div>
+        </article>
+      `;}).join('');
+    }
+
+    document.getElementById('editModeBtn').addEventListener('click', () => {
+      editMode = !editMode;
+      const btn = document.getElementById('editModeBtn');
+      btn.setAttribute('aria-pressed', String(editMode));
+      btn.className = editMode
+        ? 'min-h-[48px] px-md rounded-full bg-primary text-on-primary text-xs font-semibold flex items-center gap-xs'
+        : 'min-h-[48px] px-md rounded-full bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface-variant flex items-center gap-xs';
+      document.getElementById('editModeLabel').textContent = editMode ? 'Done' : 'Edit';
+      renderChips();
+    });
+
+    chipRow.addEventListener('click', (e) => {
+      if (e.target.id === 'openNewSecBtn') { newSectionModal.classList.remove('hidden'); return; }
+      const renBtn = e.target.closest('[data-ren-sec]');
+      if (renBtn) {
+        renameTargetSection = renBtn.dataset.renSec;
+        document.getElementById('renSecInput').value = renameTargetSection;
+        renameSectionModal.classList.remove('hidden');
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-sec]');
+      if (delBtn) {
+        const name = delBtn.dataset.delSec;
+        sections = sections.filter(s => s.name !== name);
+        if (activeSection === name) activeSection = 'All';
+        renderChips();
+        render();
+        showToast('Section deleted');
+        return;
+      }
+      const btn = e.target.closest('.chip-btn');
+      if (!btn) return;
+      activeSection = btn.dataset.filter;
+      renderChips();
+      render();
+    });
+
+    chipRow.addEventListener('dragstart', (e) => {
+      const el = e.target.closest('.sec-chip');
+      if (el) draggedSectionIdx = Number(el.dataset.secIdx);
+    });
+    chipRow.addEventListener('dragover', (e) => { if (draggedSectionIdx !== null) e.preventDefault(); });
+    chipRow.addEventListener('drop', (e) => {
+      const target = e.target.closest('.sec-chip');
+      if (draggedSectionIdx !== null && target) {
+        const toIdx = Number(target.dataset.secIdx);
+        if (draggedSectionIdx !== toIdx) {
+          const moved = sections.splice(draggedSectionIdx, 1)[0];
+          sections.splice(toIdx, 0, moved);
+          renderChips();
+          showToast('Section reordered');
+        }
+      }
+      draggedSectionIdx = null;
+    });
+
+    document.getElementById('mobileIconPicker').addEventListener('click', (e) => {
+      const opt = e.target.closest('.m-icon-opt');
+      if (!opt) return;
+      selectedMobileIcon = opt.dataset.icon;
+      document.querySelectorAll('.m-icon-opt').forEach(b => {
+        b.className = b === opt
+          ? 'm-icon-opt min-h-[44px] rounded-xl bg-primary text-on-primary text-xs font-semibold'
+          : 'm-icon-opt min-h-[44px] rounded-xl bg-surface-container border border-outline-variant text-xs text-on-surface-variant';
+      });
+    });
+
+    document.getElementById('newSectionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newSecName').value.trim();
+      if (!name) return;
+      sections.push({ name, icon: selectedMobileIcon });
+      document.getElementById('newSecName').value = '';
+      newSectionModal.classList.add('hidden');
+      activeSection = name;
+      renderChips();
+      render();
+      showToast('Section created');
+    });
+    document.getElementById('cancelNewSecBtn').addEventListener('click', () => newSectionModal.classList.add('hidden'));
+
+    document.getElementById('renameSectionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nextName = document.getElementById('renSecInput').value.trim();
+      if (!nextName || !renameTargetSection) return;
+      const sec = sections.find(s => s.name === renameTargetSection);
+      if (sec) sec.name = nextName;
+      items.forEach(it => { if (it.section === renameTargetSection) it.section = nextName; });
+      if (activeSection === renameTargetSection) activeSection = nextName;
+      renameSectionModal.classList.add('hidden');
+      renderChips();
+      render();
+      showToast('Section renamed');
+    });
+    document.getElementById('cancelRenSecBtn').addEventListener('click', () => renameSectionModal.classList.add('hidden'));
+
+    grid.addEventListener('click', (e) => {
+      const menuBtn = e.target.closest('[data-menu-btn]');
+      if (menuBtn) {
+        const menu = document.getElementById('mmenu-' + menuBtn.dataset.menuBtn);
+        const wasHidden = menu.classList.contains('hidden');
+        document.querySelectorAll('.m-card-menu').forEach(m => m.classList.add('hidden'));
+        if (wasHidden) menu.classList.remove('hidden');
+        return;
+      }
+      const pinBtn = e.target.closest('[data-pin-id]');
+      if (pinBtn) {
+        const item = items.find(i => i.id === Number(pinBtn.dataset.pinId));
+        if (item) { item.starred = true; render(); showToast('Pinned to Home'); }
+        return;
+      }
+      const dupBtn = e.target.closest('[data-dup-id]');
+      if (dupBtn) {
+        const item = items.find(i => i.id === Number(dupBtn.dataset.dupId));
+        if (item) {
+          items.push({ ...item, id: Date.now(), title: item.title + ' (Copy)', order: items.length + 1 });
+          render();
+          showToast('Item duplicated');
+        }
+        return;
+      }
+      const delMenuBtn = e.target.closest('[data-del-id]');
+      if (delMenuBtn) {
+        selectedItemId = Number(delMenuBtn.dataset.delId);
+        deleteDialog.classList.remove('hidden');
+        return;
+      }
+      const tagBtn = e.target.closest('[data-tag-filter]');
+      if (tagBtn) {
+        searchInput.value = tagBtn.dataset.tagFilter;
+        render();
+        showToast(`Filtered by #${tagBtn.dataset.tagFilter}`);
+        return;
+      }
+      const starBtn = e.target.closest('[data-star]');
+      if (starBtn) {
+        const id = Number(starBtn.dataset.star);
+        const item = items.find(i => i.id === id);
+        item.starred = !item.starred;
+        showToast(item.starred ? 'Pinned to Home' : 'Unpinned');
+        render();
+        return;
+      }
+      const actBtn = e.target.closest('[data-action]');
+      if (actBtn) {
+        const act = actBtn.dataset.action;
+        if (act === 'copy') showToast('Prompt copied');
+        else if (act === 'zip') showToast('Downloading ZIP...');
+        else if (act === 'file') showToast('Downloading file...');
+        else showToast('Opening link...');
+        return;
+      }
+      const card = e.target.closest('.library-card');
+      if (card) {
+        selectedItemId = Number(card.dataset.id);
+        const item = items.find(i => i.id === selectedItemId);
+        document.getElementById('modalImg').src = item.img || 'https://lh3.googleusercontent.com/aida/ALJJyrCDVJ4lgwGDl1icp1uGJC1Asw1zUfMejdDhmyRwPqCju0X-CV-pO4f3ewoeQlffKSML-oSLJmAyHy8vCYv2WaVGFpddj0kndxKjStO7AwEFRaDeA2DSSyleX1Ezbu6JOgzHhdbhIlnTNPPdnwsD3TFqNb1YYS-YEmcwvz1v-QCZ7dGDujBCCr9cKjlWCrUyyvGdD3mU2Kds2BieLIxXBl-o04sBmuTtBsAoi0mTw84AHrAuqMNoXoqrMcXJ9g';
+        document.getElementById('modalSection').textContent = item.section;
+        document.getElementById('modalType').textContent = item.type;
+        document.getElementById('modalTitle').textContent = item.title;
+        document.getElementById('modalDesc').textContent = item.desc;
+        document.getElementById('modalLinkText').textContent = item.link || 'No link added';
+        document.getElementById('modalFileText').textContent = item.file || 'No file added';
+        document.getElementById('modalNotes').value = item.desc;
+        detailModal.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('closeDetailBtn').addEventListener('click', () => detailModal.classList.add('hidden'));
+    document.getElementById('copyPromptBtn').addEventListener('click', () => showToast('Copied'));
+    document.getElementById('modalOpenLinkBtn').addEventListener('click', () => {
+      const item = items.find(i => i.id === selectedItemId);
+      showToast(item && item.link ? 'Opening reference link' : 'No link added');
+    });
+    document.getElementById('modalDownloadBtn').addEventListener('click', () => {
+      const item = items.find(i => i.id === selectedItemId);
+      showToast(item && item.file ? `Downloading ${item.file}` : 'No file added');
+    });
+    document.getElementById('deleteTriggerBtn').addEventListener('click', () => deleteDialog.classList.remove('hidden'));
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => deleteDialog.classList.add('hidden'));
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      items = items.filter(i => i.id !== selectedItemId);
+      deleteDialog.classList.add('hidden');
+      detailModal.classList.add('hidden');
+      showToast('Item deleted');
+      render();
+    });
+
+    searchInput.addEventListener('input', render);
+    sortSelect.addEventListener('change', render);
+    clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; render(); searchInput.focus(); });
+    renderChips();
+    render();
+  </script>
+
+
+</body></html>
