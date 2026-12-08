@@ -658,9 +658,18 @@ else if(p.indexOf('_mobile/')>-1&&w>=820){location.replace(p.replace('_mobile/',
 
 <script>(function(){try{
 var nav=document.querySelector('nav[aria-label="Primary Navigation"]');
-if(nav){var sb=nav.parentElement;
+if(!nav) return;
+var el=nav;
+while(el.parentElement){
+  var p=el.parentElement, sibs=p.children, found=false;
+  for(var i=0;i<sibs.length;i++){ if(sibs[i]!==el && sibs[i].querySelector && sibs[i].querySelector('main,header')){ found=true; break; } }
+  if(found) break;
+  el=p;
+}
+var sb=el;
 sb.style.cssText+=';position:fixed;top:16px;bottom:16px;left:16px;width:228px;border-radius:22px;background:rgba(13,16,32,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(139,92,246,.35);box-shadow:0 18px 50px rgba(0,0,0,.5);padding:20px 14px;z-index:60;overflow-y:auto';
-var main=sb.nextElementSibling; if(main){main.style.marginLeft='260px';}
-var pv=null; var spans=sb.querySelectorAll('span'); for(var k=0;k<spans.length;k++){ if(spans[k].textContent.indexOf('Private Vault')>-1){ pv=spans[k]; break; } }
-if(pv){ pv.style.whiteSpace='nowrap'; pv.style.fontSize='10px'; pv.parentElement.style.flexWrap='nowrap'; pv.parentElement.style.overflow='hidden'; }}
+var sibs2=sb.parentElement.children;
+for(var j=0;j<sibs2.length;j++){ if(sibs2[j]!==sb){ sibs2[j].style.marginLeft='260px'; } }
+var spans=sb.querySelectorAll('span');
+for(var k=0;k<spans.length;k++){ if(spans[k].textContent.indexOf('Private Vault')>-1){ spans[k].style.whiteSpace='nowrap'; spans[k].style.fontSize='10px'; if(spans[k].parentElement){ spans[k].parentElement.style.flexWrap='nowrap'; } break; } }
 }catch(e){}})();</script></body></html>
