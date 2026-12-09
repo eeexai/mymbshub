@@ -100,7 +100,10 @@ nav button.on{background:var(--acc);color:#fff}
     <h1>MBS Hub</h1>
     <p>Private vault — password daalo</p>
     <input type="password" id="pw" placeholder="Enter vault password" autocomplete="current-password">
+    <label style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:var(--mut);font-size:13px;cursor:pointer"><input type="checkbox" id="rememberChk" checked style="width:17px;height:17px;accent-color:var(--acc)"> Remember this device</label>
     <button class="btn pri" type="submit">Unlock</button>
+    <button class="btn ghost hidden" type="button" id="rememberBtn" style="width:100%;margin-top:10px">🔓 Open — Remembered Device</button>
+    <button class="hidden" type="button" id="forgetBtn" style="background:none;border:none;color:var(--mut);font-size:12px;margin-top:10px;text-decoration:underline">Forget this device</button>
   </form>
 </div>
 
@@ -210,11 +213,28 @@ $('#lockForm').addEventListener('submit', async function(e){
   try {
     var d = await tryUnlock(pw);
     sessionStorage.setItem('mbsData', JSON.stringify(d));
+    if($('#rememberChk').checked){ localStorage.setItem('mbsRemember', JSON.stringify(d)); }
     setData(d); enterApp(); toast('Unlocked');
   } catch(err){ toast('Wrong password'); }
 });
 $('#lockBtn').addEventListener('click', function(){
   sessionStorage.removeItem('mbsData'); location.reload();
+});
+var remembered = null;
+try { remembered = localStorage.getItem('mbsRemember'); } catch(e){}
+if(remembered){
+  $('#rememberBtn').classList.remove('hidden');
+  $('#forgetBtn').classList.remove('hidden');
+}
+$('#rememberBtn').addEventListener('click', function(){
+  try { var d = JSON.parse(localStorage.getItem('mbsRemember')); setData(d); enterApp(); toast('Welcome back'); }
+  catch(e){ toast('Saved data kharab hai — password daal kar kholo'); }
+});
+$('#forgetBtn').addEventListener('click', function(){
+  localStorage.removeItem('mbsRemember');
+  $('#rememberBtn').classList.add('hidden');
+  $('#forgetBtn').classList.add('hidden');
+  toast('Device bhool gaya — ab password lagega');
 });
 (function(){
   var raw = sessionStorage.getItem('mbsData');
