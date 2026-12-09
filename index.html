@@ -1,5 +1,377 @@
-<!doctype html><meta charset=utf-8><title>MBS Hub</title>
-<link rel="manifest" href="/mymbshub/manifest.webmanifest"><meta name="theme-color" content="#0a0a26"><link rel="apple-touch-icon" href="/mymbshub/assets/icons/icon-192.png">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/mymbshub/sw.js').catch(function(){});}</script>
-<script>var m=window.innerWidth<820;location.replace(m?'lock_screen_mobile/code.html':'lock_screen_desktop/code.html');</script>
-<p style="font-family:sans-serif;color:#888">Loading MBS Hub...</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MBS Hub</title>
+<link rel="manifest" href="/mymbshub/manifest.webmanifest">
+<meta name="theme-color" content="#0a0a26">
+<link rel="apple-touch-icon" href="/mymbshub/assets/icons/icon-192.png">
+<link rel="icon" href="/mymbshub/assets/icons/icon-192.png">
+<style>
+:root{--bg:#07071a;--bg2:#0d0d2b;--card:#141433;--card2:#1a1a3f;--line:#2a2a55;--txt:#f2f2fa;--mut:#9a9ac4;--acc:#7c3aed;--acc2:#a78bfa;--red:#e5484d;--rad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+body{background:linear-gradient(180deg,#0a0a26,#07071a 240px);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.hidden{display:none!important}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(13,13,43,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);border-radius:0 0 18px 18px;padding:10px 16px;display:flex;align-items:center;gap:10px;transition:padding .2s}
+header.small{padding:6px 16px}
+header img.logo{width:30px;height:30px;border-radius:8px}
+header .ttl{font-weight:800;font-size:18px;letter-spacing:.2px}
+header .sp{flex:1}
+.icobtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 110px}
+h2.sec{font-size:17px;font-weight:800;margin:20px 0 10px}
+h2.sec:first-child{margin-top:4px}
+/* cards + grids */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.card .cov{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--card2)}
+.card .bd{padding:12px 14px}
+.card .nm{font-weight:700;font-size:15px}
+.card .mt{color:var(--mut);font-size:12px;margin-top:3px}
+.badge{display:inline-block;background:rgba(124,58,237,.25);color:var(--acc2);border:1px solid rgba(124,58,237,.5);font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700}
+.rowbtns{display:flex;gap:8px;padding:0 14px 14px}
+.btn{flex:1;border:none;border-radius:12px;padding:12px;font-weight:700;font-size:14px;text-align:center;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+/* list rows */
+.lrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px;cursor:pointer;width:100%;text-align:left;color:var(--txt)}
+.lrow .ic{width:46px;height:46px;border-radius:13px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.lrow .nm{font-weight:700;font-size:15px}
+.lrow .mt{color:var(--mut);font-size:12px;font-family:ui-monospace,monospace;word-break:break-all}
+.lrow .cnt{color:var(--mut);font-size:11px}
+.lrow .chev{margin-left:auto;color:var(--mut);font-size:20px}
+.star{color:var(--acc2);font-size:15px}
+/* search */
+.search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--txt);font-size:15px;outline:none}
+.search:focus{border-color:var(--acc)}
+/* stats */
+.stats{display:flex;gap:10px;margin-top:22px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:20px;display:block}
+.stat span{color:var(--mut);font-size:11px}
+/* section tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px 10px;text-align:center;cursor:pointer;color:var(--txt)}
+.tile .ic{font-size:26px}
+.tile .nm{font-weight:700;font-size:13px;margin-top:6px}
+.tile .mt{color:var(--mut);font-size:11px}
+/* bottom nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:40;background:rgba(20,20,51,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;display:flex;gap:2px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+nav button{background:none;border:none;color:var(--mut);padding:8px 16px;border-radius:99px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .ic{font-size:19px}
+nav button.on{background:var(--acc);color:#fff}
+@media(min-width:960px){nav{left:24px;transform:none;flex-direction:column;border-radius:20px;bottom:auto;top:96px}nav button{flex-direction:row;gap:8px;padding:10px 18px}main{padding-left:150px}}
+/* lock */
+#lockView{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#0a0a26,#07071a);display:flex;align-items:center;justify-content:center;padding:20px}
+.lockbox{width:100%;max-width:360px;text-align:center}
+.lockbox img{width:84px;height:84px;border-radius:22px}
+.lockbox h1{font-size:24px;font-weight:800;margin:14px 0 4px}
+.lockbox p{color:var(--mut);font-size:13px;margin-bottom:18px}
+.lockbox input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--txt);font-size:15px;outline:none;text-align:center}
+.lockbox input:focus{border-color:var(--acc)}
+.lockbox .btn{width:100%;margin-top:12px}
+/* modal */
+#modalWrap{position:fixed;inset:0;z-index:90;background:rgba(3,3,12,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:20px;width:100%;max-width:440px;max-height:88vh;overflow-y:auto;padding:18px}
+.mbox h3{font-size:18px;font-weight:800}
+.cred{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-top:10px}
+.cred .k{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.cred .v{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all}
+.cred button{margin-left:auto;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 12px;font-weight:700;font-size:12px;flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:120;background:#23234d;border:1px solid var(--line);color:var(--txt);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.backbtn{background:none;border:none;color:var(--acc2);font-weight:800;font-size:14px;padding:6px 0;display:inline-flex;align-items:center;gap:4px}
+.empty{color:var(--mut);text-align:center;padding:28px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div id="lockView">
+  <form class="lockbox" id="lockForm">
+    <img src="/mymbshub/assets/icons/icon-512.png" alt="MBS Hub">
+    <h1>MBS Hub</h1>
+    <p>Private vault — password daalo</p>
+    <input type="password" id="pw" placeholder="Enter vault password" autocomplete="current-password">
+    <button class="btn pri" type="submit">Unlock</button>
+  </form>
+</div>
+
+<header id="hdr" class="hidden">
+  <img class="logo" src="/mymbshub/assets/icons/icon-192.png" alt="">
+  <span class="ttl">MBS Hub</span>
+  <span class="sp"></span>
+  <button class="icobtn" id="lockBtn" title="Lock">🔒</button>
+</header>
+
+<main id="app" class="hidden">
+  <!-- HOME -->
+  <section id="view-home">
+    <input class="search" id="homeSearch" placeholder="Search skills, prompts, accounts...">
+    <h2 class="sec">📌 Pinned / Favorites</h2>
+    <div class="grid" id="homePinned"></div>
+    <h2 class="sec">Sections</h2>
+    <div class="tiles">
+      <button class="tile" data-go="library"><div class="ic">📚</div><div class="nm">Library</div><div class="mt" id="tileLib">2 items</div></button>
+      <button class="tile" data-go="plugins"><div class="ic">🧩</div><div class="nm">Plugins & Skills</div><div class="mt">2 items</div></button>
+      <button class="tile" data-go="accounts"><div class="ic">👤</div><div class="nm">Accounts</div><div class="mt">91 accounts</div></button>
+    </div>
+    <h2 class="sec">🕘 Recently Added</h2>
+    <div class="grid" id="homeRecent"></div>
+    <div class="stats">
+      <div class="stat"><b>95</b><span>Total Items</span></div>
+      <div class="stat"><b>91</b><span>Accounts</span></div>
+      <div class="stat"><b>2</b><span>Skills</span></div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="view-library" class="hidden">
+    <input class="search" data-search="library" placeholder="Search library...">
+    <h2 class="sec">📚 Library</h2>
+    <div class="grid" id="libGrid"></div>
+  </section>
+
+  <!-- PLUGINS -->
+  <section id="view-plugins" class="hidden">
+    <input class="search" data-search="plugins" placeholder="Search plugins & skills...">
+    <h2 class="sec">🧩 Plugins & Skills</h2>
+    <div class="grid" id="plugGrid"></div>
+  </section>
+
+  <!-- ACCOUNTS -->
+  <section id="view-accounts" class="hidden">
+    <input class="search" id="accSearch" placeholder="Search accounts...">
+    <h2 class="sec" id="accTitle">👤 Accounts</h2>
+    <div class="grid" id="accGrid" style="grid-template-columns:1fr"></div>
+  </section>
+</main>
+
+<nav id="nav" class="hidden">
+  <button data-go="home" class="on"><span class="ic">🏠</span>Home</button>
+  <button data-go="library"><span class="ic">📚</span>Library</button>
+  <button data-go="plugins"><span class="ic">🧩</span>Plugins</button>
+  <button data-go="accounts"><span class="ic">👤</span>Accounts</button>
+</nav>
+
+<div id="modalWrap" class="hidden"><div class="mbox" id="mbox"></div></div>
+<div id="toast" class="hidden"></div>
+<script>
+var LIB = [
+ {id:'universal', name:'Universal Prompt — Video Master Brown', kind:'Prompt · File', ver:'v2.0', size:'171 KB', img:'/mymbshub/assets/covers/universal.jpg', file:'universal-prompt-v2.txt', link:'', starred:true, desc:'Hamzi Prompts universal multi-niche cinematic story engine — military shorts wala master prompt.', tags:'universal prompt hamzi military video master brown'},
+ {id:'wildlife', name:'Wildlife Master Prompt', kind:'Prompt · File', ver:'File', size:'34 KB', img:'/mymbshub/assets/covers/story.jpg', file:'wildlife-master-prompt.md', link:'', starred:true, desc:'Wildlife documentary shorts — master instructions, hooks and script prompt.', tags:'wildlife prompt documentary'}
+];
+var PLUG = [
+ {id:'story3d', name:'Story 3D Shorts — Skill', kind:'Skill', ver:'v1.0', size:'6.1 MB', img:'/mymbshub/assets/covers/director.jpg', file:'story-3d-shorts-skill.zip', link:'', starred:true, desc:'Blender 3D story shorts skill — Zack D Films style.', tags:'story 3d shorts skill blender'},
+ {id:'museeditor', name:'Muse Video Editor', kind:'Skill', ver:'v1.0.0', size:'32 KB', img:'/mymbshub/assets/covers/museeditor.jpg', file:'muse-video-editor-skill.zip', link:'https://www.youtube.com/shorts/YRvsUVRxKr8', starred:false, desc:'Ultimate Creator Video Editor skill by Earnogram — footage analysis, captions, audio, QA, export.', tags:'muse video editor skill earnogram'}
+];
+var DATA = null, ACC = [], curView = 'home', accPlat = null;
+
+function $(s){ return document.querySelector(s); }
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+var toastT;
+function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.add('hidden'); }, 2200); }
+function dl(file){ var a=document.createElement('a'); a.href='/mymbshub/assets/files/'+file; a.download=file; document.body.appendChild(a); a.click(); a.remove(); toast('Downloading '+file); }
+
+/* ---------- lock / decrypt ---------- */
+function b64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+async function tryUnlock(pw){
+  var r = await fetch('/mymbshub/vault.enc.json');
+  var enc = await r.json();
+  var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  var key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(enc.salt), iterations:250000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(enc.iv)}, key, b64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function setData(d){
+  DATA = d;
+  var gmailById = {}; (d.gmails||[]).forEach(function(g){ gmailById[g.id]=g; });
+  function bc(v){ if(!v) return ''; return Array.isArray(v)? v.join(', ') : String(v).replace(/\n/g, ', '); }
+  ACC = [];
+  (d.gmails||[]).forEach(function(g){ ACC.push({id:'g'+g.id, platform:g.platform||'Gmail', email:g.email||'', isGmail:true, starred:!!g.starred, password:g.password||'', twofa:g.twofa||'', backup:bc(g.backupCodes), link:''}); });
+  (d.accounts||[]).forEach(function(a){ var gm=gmailById[a.gmailId]; ACC.push({id:'a'+a.id, platform:a.platform||a.name||'Account', email:gm?gm.email:(a.gmail||''), isGmail:false, starred:!!a.starred, password:a.password||'', twofa:a.twofa||'', backup:bc(a.backupCodes), link:a.link||''}); });
+  ACC.sort(function(x,y){ return Number(y.starred)-Number(x.starred); });
+}
+function enterApp(){
+  $('#lockView').classList.add('hidden');
+  $('#hdr').classList.remove('hidden'); $('#app').classList.remove('hidden'); $('#nav').classList.remove('hidden');
+  renderHome(); renderLib(''); renderPlug(''); renderAcc();
+}
+$('#lockForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var pw = $('#pw').value;
+  try {
+    var d = await tryUnlock(pw);
+    sessionStorage.setItem('mbsData', JSON.stringify(d));
+    setData(d); enterApp(); toast('Unlocked');
+  } catch(err){ toast('Wrong password'); }
+});
+$('#lockBtn').addEventListener('click', function(){
+  sessionStorage.removeItem('mbsData'); location.reload();
+});
+(function(){
+  var raw = sessionStorage.getItem('mbsData');
+  if(raw){ try { setData(JSON.parse(raw)); enterApp(); } catch(e){} }
+})();
+
+/* ---------- navigation ---------- */
+function go(v, push){
+  curView = v;
+  ['home','library','plugins','accounts'].forEach(function(x){ $('#view-'+x).classList.toggle('hidden', x!==v); });
+  document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.go===v); });
+  window.scrollTo(0,0);
+  if(push !== false) history.pushState({view:v}, '');
+}
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.go); }); });
+window.addEventListener('popstate', function(){
+  if(!$('#modalWrap').classList.contains('hidden')){ closeModal(true); return; }
+  if(curView==='accounts' && accPlat!==null){ accPlat=null; renderAcc(); return; }
+  if(curView!=='home'){ go('home', false); }
+});
+window.addEventListener('scroll', function(){ $('#hdr').classList.toggle('small', window.scrollY>30); });
+
+/* ---------- item cards ---------- */
+function itemCard(it, section){
+  var h = '<div class="card"><img class="cov" src="'+it.img+'" alt="'+esc(it.name)+'"><div class="bd">'
+    + '<div class="nm">'+esc(it.name)+(it.starred?' <span class="star">★</span>':'')+'</div>'
+    + '<div class="mt"><span class="badge">'+esc(it.ver)+'</span> &nbsp;'+esc(it.size)+' · '+esc(it.kind)+'</div>'
+    + '<div class="mt" style="font-family:inherit">'+esc(it.desc)+'</div></div>'
+    + '<div class="rowbtns">'
+    + (it.link? '<a class="btn ghost" href="'+esc(it.link)+'" target="_blank" rel="noopener">Open Link</a>' : '')
+    + '<button class="btn red" data-dl="'+esc(it.file)+'">Download</button>'
+    + '</div></div>';
+  return h;
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-dl]'); if(b){ dl(b.dataset.dl); }
+});
+function renderHome(){
+  var pin = PLUG.filter(function(i){return i.starred;}).concat(LIB.filter(function(i){return i.starred;}));
+  $('#homePinned').innerHTML = pin.map(function(i){ return itemCard(i); }).join('');
+  var rec = [PLUG[1], LIB[0], LIB[1]];
+  $('#homeRecent').innerHTML = rec.map(function(i){ return itemCard(i); }).join('');
+}
+function renderLib(q){
+  var list = LIB.filter(function(i){ return !q || (i.name+' '+i.tags).toLowerCase().indexOf(q)>-1; });
+  $('#libGrid').innerHTML = list.length? list.map(function(i){ return itemCard(i); }).join('') : '<div class="empty">Kuch nahi mila</div>';
+}
+function renderPlug(q){
+  var list = PLUG.filter(function(i){ return !q || (i.name+' '+i.tags).toLowerCase().indexOf(q)>-1; });
+  $('#plugGrid').innerHTML = list.length? list.map(function(i){ return itemCard(i); }).join('') : '<div class="empty">Kuch nahi mila</div>';
+}
+document.querySelectorAll('[data-search]').forEach(function(inp){
+  inp.addEventListener('input', function(){
+    var q = inp.value.trim().toLowerCase();
+    if(inp.dataset.search==='library') renderLib(q); else renderPlug(q);
+  });
+});
+$('#homeSearch').addEventListener('input', function(){
+  var q = this.value.trim().toLowerCase();
+  if(!q){ renderHome(); return; }
+  var items = LIB.concat(PLUG).filter(function(i){ return (i.name+' '+i.tags).toLowerCase().indexOf(q)>-1; });
+  var accs = ACC.filter(function(a){ return (a.platform+' '+a.email).toLowerCase().indexOf(q)>-1; }).slice(0,8);
+  $('#homePinned').innerHTML = items.length? items.map(function(i){ return itemCard(i); }).join('') : '<div class="empty">Koi item nahi mila</div>';
+  $('#homeRecent').innerHTML = accs.length? accs.map(function(a){ return accRow(a); }).join('') : '<div class="empty">Koi account nahi mila</div>';
+});
+
+/* ---------- accounts ---------- */
+var PLAT_ICON = { gmail:'✉️', youtube:'▶️', tiktok:'🎵', facebook:'📘', instagram:'📸', meta:'♾️', claude:'✳️', muse:'🤖' };
+function platIcon(p){ return PLAT_ICON[(p||'').toLowerCase()] || '👤'; }
+function platOf(a){ var p=(a.platform||'Other').trim(); return p||'Other'; }
+function accRow(a, count){
+  return '<button class="lrow" data-acc="'+a.id+'"><span class="ic">'+platIcon(a.platform)+'</span>'
+    + '<span style="min-width:0"><span class="nm">'+esc(a.platform)+(a.starred?' <span class="star">★</span>':'')+'</span><br>'
+    + '<span class="mt">'+esc(a.email)+'</span>'
+    + (count!=null? '<br><span class="cnt">'+count+' accounts on this Gmail</span>' : '')
+    + '</span><span class="chev">›</span></button>';
+}
+function renderAcc(){
+  var q = ($('#accSearch').value||'').trim().toLowerCase();
+  var grid = $('#accGrid'), title = $('#accTitle');
+  if(q){
+    title.textContent = '🔎 Search Results';
+    var list = ACC.filter(function(a){ return (a.platform+' '+a.email).toLowerCase().indexOf(q)>-1; });
+    grid.innerHTML = list.length? list.map(function(a){ return accRow(a); }).join('') : '<div class="empty">Koi account nahi mila</div>';
+    return;
+  }
+  if(accPlat===null){
+    title.textContent = '👤 Accounts';
+    var list = [{name:'Gmail', count:ACC.filter(function(a){return a.isGmail;}).length, key:'__gmail', icon:'✉️'}];
+    var seen = {};
+    ACC.forEach(function(a){ if(a.isGmail) return; var p=platOf(a), k=p.toLowerCase(); if(!seen[k]){ seen[k]={name:p, count:0, key:k, icon:platIcon(p)}; list.push(seen[k]); } seen[k].count++; });
+    grid.innerHTML = list.map(function(p){
+      return '<button class="lrow" data-plat="'+esc(p.key)+'"><span class="ic">'+p.icon+'</span><span><span class="nm">'+esc(p.name)+'</span><br><span class="cnt">'+p.count+' accounts</span></span><span class="chev">›</span></button>';
+    }).join('');
+    return;
+  }
+  var back = '<button class="backbtn" data-back="1">‹ All Platforms</button>';
+  if(accPlat==='__gmail'){
+    title.textContent = '✉️ Gmail Accounts';
+    var gm = ACC.filter(function(a){ return a.isGmail; });
+    grid.innerHTML = back + gm.map(function(g){ var n=ACC.filter(function(a){ return !a.isGmail && a.email===g.email; }).length; return accRow(g, n); }).join('');
+  } else {
+    var list2 = ACC.filter(function(a){ return !a.isGmail && platOf(a).toLowerCase()===accPlat; });
+    title.textContent = platIcon(list2.length?platOf(list2[0]):'') + ' ' + (list2.length?platOf(list2[0]):'Accounts');
+    grid.innerHTML = back + (list2.length? list2.map(function(a){ return accRow(a); }).join('') : '<div class="empty">Koi account nahi</div>');
+  }
+}
+$('#accSearch').addEventListener('input', renderAcc);
+$('#accGrid').addEventListener('click', function(e){
+  var p = e.target.closest('[data-plat]'); if(p){ accPlat = p.dataset.plat; renderAcc(); window.scrollTo(0,0); return; }
+  if(e.target.closest('[data-back]')){ accPlat = null; renderAcc(); return; }
+  var r = e.target.closest('[data-acc]'); if(r){ openAcc(r.dataset.acc); }
+});
+
+/* ---------- account detail modal ---------- */
+function credRow(k, v){
+  if(!v) return '';
+  return '<div class="cred"><div style="min-width:0"><div class="k">'+k+'</div><div class="v">'+esc(v)+'</div></div><button data-copy="'+esc(v)+'">Copy</button></div>';
+}
+function openAcc(id){
+  var a = null; ACC.forEach(function(x){ if(x.id===id) a=x; });
+  if(!a) return;
+  var h = '<div style="display:flex;align-items:center;gap:10px"><span class="ic" style="width:46px;height:46px;border-radius:13px;background:var(--card2);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:21px">'+platIcon(a.platform)+'</span>'
+    + '<div style="min-width:0"><h3>'+esc(a.platform)+'</h3>'
+    + '<button id="mEmail" style="background:none;border:none;color:var(--acc2);font-family:ui-monospace,monospace;font-size:12px;text-decoration:underline;padding:0;word-break:break-all;text-align:left">'+esc(a.email)+'</button></div>'
+    + '<button class="icobtn" id="mClose" style="margin-left:auto">✕</button></div>';
+  h += credRow('Password', a.password) + credRow('2FA', a.twofa) + credRow('Backup Codes', a.backup);
+  if(a.isGmail){
+    var linked = ACC.filter(function(x){ return !x.isGmail && x.email===a.email; });
+    h += '<div style="margin-top:16px"><div class="k" style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)">Accounts on this Gmail</div><div class="chips">'
+      + (linked.length? linked.map(function(l){ return '<button class="chip" data-jump="'+l.id+'">'+platIcon(l.platform)+' '+esc(l.platform)+'</button>'; }).join('') : '<span style="color:var(--mut);font-size:12px">Koi account nahi</span>')
+      + '</div></div>';
+  }
+  if(a.link) h += '<a class="btn pri" style="display:block;margin-top:16px" href="'+esc(a.link)+'" target="_blank" rel="noopener">Open Link</a>';
+  $('#mbox').innerHTML = h;
+  $('#modalWrap').classList.remove('hidden');
+  history.pushState({modal:true}, '');
+  $('#mClose').addEventListener('click', function(){ closeModal(); });
+  var em = $('#mEmail');
+  em.addEventListener('click', function(){
+    if(a.isGmail) return;
+    var g = null; ACC.forEach(function(x){ if(x.isGmail && x.email===a.email) g=x; });
+    if(g) openAcc(g.id);
+  });
+  document.querySelectorAll('[data-jump]').forEach(function(b){ b.addEventListener('click', function(){ openAcc(b.dataset.jump); }); });
+  document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click', function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function(){ toast('Copied'); });
+    else toast('Copy nahi hua');
+  }); });
+}
+function closeModal(fromPop){
+  $('#modalWrap').classList.add('hidden');
+  if(!fromPop && history.state && history.state.modal) history.back();
+}
+$('#modalWrap').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/mymbshub/sw.js').catch(function(){}); }
+</script>
+</body>
+</html>
