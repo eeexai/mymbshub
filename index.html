@@ -833,7 +833,7 @@ $('#loginForm').addEventListener('submit',e=>{e.preventDefault();if($('#pwIn').v
 $('#sideNav').innerHTML=NAV.map(n=>`<button data-go="${n[0]}">${ic(n[1],21)}<span>${n[2]}</span></button>`).join('')+`<button data-act="search">${ic('search',21)}<span>Search</span></button><button data-act="settings">${ic('settings',21)}<span>Settings</span></button>`;
 hydrate(document);globe($('#loginGlobe'),{n:64,r:.3});
 if(sessionStorage.getItem('mbsU'))unlock(1);
-</script><script>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{(d.library||[]).forEach(x=>{if(!S.lib.some(y=>y.title===x.title))S.lib=S.lib.filter(x=>!x.sample);S.lib.unshift({id:'data-'+x.title,title:x.title,cat:x.cat||'Bundles',desc:x.desc||'',tags:x.tags||[],url:x.url||'',notes:'',img:x.img||'',prompt:'',fav:true,pin:true,arch:false,t:Date.now(),sample:false})});save();if(typeof hydrate==='function')hydrate();if(typeof rerender==='function')rerender()}).catch(()=>{})</script><script>
+</script><script>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{(d.library||[]).forEach(x=>{S.lib=S.lib.filter(z=>!z.sample);if(!S.lib.some(y=>y.title===x.title))S.lib.unshift({id:'data-'+x.title,title:x.title,cat:x.cat||'Bundles',desc:x.desc||'',tags:x.tags||[],url:x.url||'',notes:'',img:x.img||'',prompt:'',fav:true,pin:true,arch:false,t:Date.now(),sample:false})});save();if(typeof hydrate==='function')hydrate();if(typeof rerender==='function')rerender()}).catch(()=>{})</script><script>
 let ACC=null,ACCTAB=null;
 fetch('accounts.json?v='+Date.now()).then(r=>r.json()).then(d=>{ACC=d;ACCTAB=Object.keys(d)[2];drawAcc()});
 function esc2(x){return String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
