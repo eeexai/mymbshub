@@ -833,4 +833,14 @@ $('#loginForm').addEventListener('submit',e=>{e.preventDefault();if($('#pwIn').v
 $('#sideNav').innerHTML=NAV.map(n=>`<button data-go="${n[0]}">${ic(n[1],21)}<span>${n[2]}</span></button>`).join('')+`<button data-act="search">${ic('search',21)}<span>Search</span></button><button data-act="settings">${ic('settings',21)}<span>Settings</span></button>`;
 hydrate(document);globe($('#loginGlobe'),{n:64,r:.3});
 if(sessionStorage.getItem('mbsU'))unlock(1);
-</script><script>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{(d.library||[]).forEach(x=>{if(!S.lib.some(y=>y.title===x.title))S.lib=S.lib.filter(x=>!x.sample);S.lib.unshift({id:'data-'+x.title,title:x.title,cat:x.cat||'Bundles',desc:x.desc||'',tags:x.tags||[],url:x.url||'',notes:'',img:x.img||'',prompt:'',fav:true,pin:true,arch:false,t:Date.now(),sample:false})});save();if(typeof hydrate==='function')hydrate();if(typeof rerender==='function')rerender()}).catch(()=>{})</script></body></html>
+</script><script>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{(d.library||[]).forEach(x=>{if(!S.lib.some(y=>y.title===x.title))S.lib=S.lib.filter(x=>!x.sample);S.lib.unshift({id:'data-'+x.title,title:x.title,cat:x.cat||'Bundles',desc:x.desc||'',tags:x.tags||[],url:x.url||'',notes:'',img:x.img||'',prompt:'',fav:true,pin:true,arch:false,t:Date.now(),sample:false})});save();if(typeof hydrate==='function')hydrate();if(typeof rerender==='function')rerender()}).catch(()=>{})</script><script>
+let ACC=null,ACCTAB=null;
+fetch('accounts.json?v='+Date.now()).then(r=>r.json()).then(d=>{ACC=d;ACCTAB=Object.keys(d)[2];drawAcc()});
+function esc2(x){return String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function drawAcc(){const el=document.querySelector('#view-accounts');if(!el||!ACC)return;
+const tabs=Object.keys(ACC).map(t=>`<button onclick="ACCTAB='${t.replace(/'/g,"\\'")}';drawAcc()" style="padding:8px 14px;border-radius:99px;border:1px solid #2a8f78;background:${t===ACCTAB?'#22cf94':'transparent'};color:${t===ACCTAB?'#032017':'#fff'};font-weight:700;white-space:nowrap">${esc2(t)}</button>`).join('');
+const rows=(ACC[ACCTAB].rows||[]).filter(r=>r.some(c=>c.v));
+const body=rows.map((r,i)=>'<tr>'+r.map(c=>{const v=esc2(c.v);return `<td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap">${c.link?`<a href="${esc2(c.link)}" target="_blank" style="color:#6dffd0">${v||'Open'}</a>`:v}</td>`}).join('')+'</tr>').join('');
+el.innerHTML=`<div style="padding:18px"><h2 style="color:#6dffd0">Accounts</h2><div style="display:flex;gap:8px;overflow:auto;padding:10px 0">${tabs}</div><div style="overflow:auto"><table style="border-collapse:collapse;font-size:13px">${body}</table></div></div>`}
+setInterval(()=>{if(document.querySelector('#view-accounts.on')&&ACC&&!document.querySelector('#view-accounts table'))drawAcc()},800);
+</script></body></html>
