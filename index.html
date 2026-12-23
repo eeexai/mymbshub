@@ -837,4 +837,29 @@ if(sessionStorage.getItem('mbsU'))unlock(1);
 S.lib=S.lib.filter(x=>!x.sample);S.accts=[];S.gmails=[];S.tools=S.tools.filter(x=>!x.sample);S.plugins=[];S.prompts=[];S.act=[];S.dls=[];save();
 </script><script>
 {const seen=new Set();S.lib=S.lib.filter(x=>{if(seen.has(x.title))return false;seen.add(x.title);return true});save()}
-</script></body></html>
+</script><script>
+window.__hubPw=null;
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ const pw=document.getElementById('pwIn').value; window.__hubPw=pw;
+ try{
+  const enc=await (await fetch('accounts-enc.json?v='+Date.now())).json();
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(enc.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.iv)},key,b64(enc.data));
+  const full=JSON.parse(new TextDecoder().decode(pt));
+  const rows=k=>full[k]||[];
+  const val=(r,i)=>r&&r[i]?r[i].v||'':'';
+  const gmails=[],accts=[]; const gmap={};
+  rows('📧 Gmail Accounts').slice(2).forEach((r,i)=>{const email=val(r,1);if(!email.includes('@'))return;const g={id:'g'+i,email,group:'Active',status:'Active',pw:val(r,3),tfa:val(r,8),phone:val(r,5),note:val(r,7),sample:false};gmails.push(g);gmap[email.toLowerCase()]=g.id});
+  const add=(plat,name,handle,pw,tfa,url,email,niche)=>{if(!name&&!handle)return;accts.push({id:'a'+accts.length,gid:gmap[(email||'').toLowerCase()]||'',plat,name:name||handle,handle,pw,tfa,url:url||'',niche:niche||'',status:'Active',sample:false})};
+  rows('📺 YouTube Channels').forEach(r=>{if(val(r,1).includes('@'))add('youtube',val(r,0),'',val(r,2),'',val(r,4),val(r,1),val(r,3))});
+  rows('TIKTOK').forEach(r=>{if(val(r,4).includes('@'))add('tiktok',val(r,1),val(r,1),val(r,2),val(r,5),'',val(r,4),val(r,6))});
+  rows('📘 Facebook').forEach(r=>{if(val(r,5).includes('@'))add('facebook',val(r,2),'',val(r,3),val(r,6),'',val(r,5))});
+  rows('📸 Instagram').forEach(r=>{if(val(r,1))add('instagram',val(r,1),val(r,1),val(r,2),val(r,5),'',val(r,4))});
+  rows('🌐 Other Accounts').forEach(r=>{if(val(r,1))add('other',val(r,1),val(r,2),val(r,3),'','',val(r,2),val(r,4))});
+  if(gmails.length){S.gmails=gmails;S.accts=accts;save();if(typeof rerender==='function')rerender()}
+ }catch(err){console.log('decrypt fail')}
+});
+</script>
+</body></html>
