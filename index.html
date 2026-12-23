@@ -845,4 +845,6 @@ el.innerHTML=`<div style="padding:18px"><h2 style="color:#6dffd0">Accounts</h2><
 setInterval(()=>{drawAcc();if(document.querySelector('#view-accounts.on')&&ACC&&!document.querySelector('#view-accounts table'))drawAcc()},800);
 </script><script>S.accts=[];S.gmails=[];save();</script><script>
 S.lib=S.lib.filter(x=>!x.sample);S.accts=[];S.gmails=[];S.tools=S.tools.filter(x=>!x.sample);S.plugins=[];S.prompts=[];S.act=[];S.dls=[];save();
+</script><script>
+{const seen=new Set();S.lib=S.lib.filter(x=>{if(seen.has(x.title))return false;seen.add(x.title);return true});save()}
 </script></body></html>
