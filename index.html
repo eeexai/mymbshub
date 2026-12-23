@@ -843,4 +843,6 @@ const rows=(ACC[ACCTAB].rows||[]).filter(r=>r.some(c=>c.v));
 const body=rows.map((r,i)=>'<tr>'+r.map(c=>{const v=esc2(c.v);return `<td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap">${c.link?`<a href="${esc2(c.link)}" target="_blank" style="color:#6dffd0">${v||'Open'}</a>`:v}</td>`}).join('')+'</tr>').join('');
 el.innerHTML=`<div style="padding:18px"><h2 style="color:#6dffd0">Accounts</h2><div style="display:flex;gap:8px;overflow:auto;padding:10px 0">${tabs}</div><div style="overflow:auto"><table style="border-collapse:collapse;font-size:13px">${body}</table></div></div>`}
 setInterval(()=>{if(document.querySelector('#view-accounts.on')&&ACC&&!document.querySelector('#view-accounts table'))drawAcc()},800);
-</script><script>S.accts=[];S.gmails=[];save();</script></body></html>
+</script><script>S.accts=[];S.gmails=[];save();</script><script>
+S.lib=S.lib.filter(x=>!x.sample);S.accts=[];S.gmails=[];S.tools=S.tools.filter(x=>!x.sample);S.plugins=[];S.prompts=[];S.act=[];S.dls=[];save();
+</script></body></html>
