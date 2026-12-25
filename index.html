@@ -314,6 +314,22 @@ main{max-width:600px;margin:0 auto;padding:0 0 calc(170px + var(--sb))}
 .pcard.hasimg .dringwrap{padding:0 14px 14px}
 @media(max-width:640px){.plug-g{grid-template-columns:1fr}}
 @media(min-width:900px){.pcard.hasimg .pinf{padding:10px 12px 12px}.pcard.hasimg h4{font-size:15px;line-height:1.25}}
+
+/* cards: Claude original animation + 16:9 thumbs everywhere */
+.tap:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a,var(--em)) 45%,transparent);box-shadow:0 14px 40px -14px color-mix(in srgb,var(--a,var(--em)) 55%,transparent)}
+.gl::before{opacity:.9;background:radial-gradient(90% 70% at 0% 0%,color-mix(in srgb,var(--a,var(--em)) 20%,transparent),transparent 62%)}
+.lgrid{grid-template-columns:1fr}
+.plug-g{display:grid;grid-template-columns:1fr;gap:14px}
+.th{height:auto;aspect-ratio:16/9}
+.th img,.hero img,.pin img{object-fit:contain}
+.hero{height:auto;aspect-ratio:16/9}
+.pin{height:auto;aspect-ratio:16/9}
+.rel .pin{height:auto;aspect-ratio:16/9}
+.pcard .pth-wide{transition:transform .7s var(--ease)}
+.pcard:hover .pth-wide,.pcard:active .pth-wide{transform:scale(1.1)}
+.lgrid.list .th{width:104px;aspect-ratio:16/9}
+@media(min-width:900px){.lgrid{grid-template-columns:repeat(3,1fr)}.plug-g{grid-template-columns:repeat(3,1fr)}.lgrid.list{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.lgrid{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <div class="aurora"><i></i><i></i><i></i><i></i></div>
 
